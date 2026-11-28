@@ -156,11 +156,6 @@ goto :eof
     set "encap_type=P"
     call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!" "!name!"
     
-
-
-
-    
-    set status=
     set /a ttoken=!token!
     
 

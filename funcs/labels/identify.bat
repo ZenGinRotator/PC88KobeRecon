@@ -54,7 +54,8 @@ goto :eof
         set "name=%%i"
     )
 
-    set status=
+
+    set "4_obj_type="
     set encap_item=
 
 rem echo ID ITEM "!item!"
@@ -68,8 +69,9 @@ rem echo ID ITEM "!item!"
 
 
     rem type.txt contains BRIDGE, INDIV, OR NESTED
-    for /f "tokens=1 delims=|" %%i in (type.txt) do (
-        set "status=%%i"
+    rem 4_obj_type
+    for /f "tokens=1 delims=|" %%i in (4_obj_type.txt) do (
+        set "4_obj_type=%%i"
     )    
     
 
@@ -91,7 +93,7 @@ rem echo ID ITEM "!item!"
 
 
     rem from item: string only
-    rem status: 
+    rem 4_obj_type: 
     REM NESTED ( {label, {label}, {label} ),
     REM INDIV, ( {label} )
     REM or BRIDGE, <none>
@@ -100,11 +102,11 @@ rem echo ID ITEM "!item!"
 
     rem change to alphabetic identifier
     set "sort_item=!from_item!"
-    if "!status!" equ "INDIV" (
+    if "!4_obj_type!" equ "INDIV" (
         set "sort_item=!encap_item!"
     )
 
-    if "!status!" equ "NESTED" (
+    if "!4_obj_type!" equ "NESTED" (
         set "sort_item=!encap_item!"
         if "!from_item!" equ " " (
             set "sort_item=!from_item!"
@@ -131,7 +133,7 @@ rem          echo ITEM "!item!"
     )
 
     rem Collecting uncapped labels
-    call ".\funcs\labels\sort\unencapped.bat" :labels "!from_item!" "!status!" "!name!" "!spaceless!"
+    call ".\funcs\labels\sort\unencapped.bat" :labels "!from_item!" "!4_obj_type!" "!name!" "!spaceless!"
 
     rem exclude bridge that contains an optional chars
     rem Within 2nd or 3rd call of this recursive function,
@@ -141,7 +143,7 @@ rem          echo ITEM "!item!"
     
 
     rem Collecting encapsulated labels
-    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!status!" "!format!" "!name!" "!spaceless!"
+    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!4_obj_type!" "!format!" "!name!" "!spaceless!"
 
     rem reconstruct file name here in realtime
     call ".\funcs\verify\realtime.bat" :reconstruct "!sort_item!"

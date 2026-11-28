@@ -202,17 +202,17 @@ exit /b
 
 
 
-    set "nest_status=BRIDGE"
+    set "4_obj_type=BRIDGE"
     set "bridge=BRDG"
     set "format=!bridge!"
     if exist is_nested.txt (
-        set "nest_status=NESTED"
+        set "4_obj_type=NESTED"
         set "open_started=OPN_STRTD"
         set "format=!open_started!"
         call :encaptify "!open_started!" "!left!|!right!" "!from_item!"
     )
 
-    call :prep_n_write "!nest_status!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!format!"
 
     endlocal
 exit /b
@@ -221,17 +221,17 @@ exit /b
 :bridge_or_nest_space
     setlocal
 
-    set "nest_status=BRIDGE"
+    set "4_obj_type=BRIDGE"
     set "bridge=BRDG"
     set "format=!bridge!"
 
     if exist is_nested.txt (
-        set "nest_status=NESTED"
+        set "4_obj_type=NESTED"
         set "nested=BRDG"
         set "format=!nested!"        
     )
     
-    call :prep_n_write "!nest_status!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!format!"
     endlocal
 exit /b
 
@@ -247,21 +247,21 @@ exit /b
 
     rem set "format=(indiv)"
     set "format=CLSD"
-    set "nest_status=INDIV"
+    set "4_obj_type=INDIV"
 
     if "!third!" neq " " (
         set "format=OPN_ENDD"
-        set "nest_status=NESTED"
+        set "4_obj_type=NESTED"
     )
 
     if exist is_nested.txt (
-        set "nest_status=NESTED"
+        set "4_obj_type=NESTED"
         rem set "format=(NESTED)"
         set "format=CLSD"
     )
 
     call :encaptify "!format!" "!left!|!right!" "!from_item!"
-    call :prep_n_write "!nest_status!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!format!"
 
 
     endlocal
@@ -274,13 +274,13 @@ exit /b
     set "right=%~2"
     set "from_item=%~3"
 
-    set "nest_status=NESTED"
+    set "4_obj_type=NESTED"
     ECHO "" > is_nested.txt
 
     set "format=CLSD"
 
     call :encaptify "!format!" "!left!|!right!" "!from_item!"
-    call :prep_n_write "!nest_status!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!format!"
 
     endlocal
 exit /b
@@ -288,10 +288,10 @@ exit /b
 :prep_n_write
     setlocal
 
-    set "nest_status=%~1|"
+    set "4_obj_type=%~1|"
     set "format=%~2|"
 
-    echo !nest_status! > type.txt
+    echo !4_obj_type! > 4_obj_type.txt
 
     if exist format.txt ( del format.txt )
     echo !format! > format.txt

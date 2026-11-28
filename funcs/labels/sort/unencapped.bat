@@ -13,7 +13,9 @@ goto :eof
     setlocal
 
     set "item=%~1"
-    set "status=%~2"
+    set "4_obj_type=%~2"
+
+
     set "name=%~3"
     set "spaceless=%~4"
    
@@ -25,10 +27,10 @@ goto :eof
 
     set /a keep=0
 
-    if "!status!" equ "NESTED" (
+    if "!4_obj_type!" equ "NESTED" (
         set /a keep+=1
     )
-    if "!status!" equ "INDIV" (
+    if "!4_obj_type!" equ "INDIV" (
         set /a keep+=1
     )
 
@@ -38,7 +40,7 @@ goto :eof
 
 
     set "code=LABEL_NESTED"
-    if "!status!" equ "INDIV" (
+    if "!4_obj_type!" equ "INDIV" (
         set "code=LABEL_INDIV"
     )
 
@@ -50,7 +52,7 @@ goto :eof
     rem     labels belonging to the same group, and each
     rem     group is placed on its own line in txt file.
     rem echo -----------------
-    call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!status!" "!code!" "!name!" "!spaceless!"
+    call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
 
     rem This function places each nested label belonging to
     rem     the same group, on its own line.
@@ -63,7 +65,7 @@ goto :eof
     if "!code!" equ "LABEL_NESTED" (
         set "code=!code!2"
         rem echo ================
-        call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!status!" "!code!" "!name!" "!spaceless!"
+        call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
     )
 
     

@@ -44,6 +44,8 @@ goto :eof
     if exist construct.txt ( del construct.txt )
     if exist type.txt ( del type.txt )
 
+    if exist 4_obj_type.txt ( del 4_obj_type.txt )
+
     if exist encaptified.txt ( del encaptified.txt )
     if exist format.txt ( del format.txt )
     if exist token.txt ( del token.txt )

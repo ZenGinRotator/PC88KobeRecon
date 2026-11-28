@@ -28,8 +28,9 @@ rem Use this function to save bridges, indivs, or nested labels
     rem partially or fully encapsulated label, OR BRIDGE
     set "item=%~1"
 rem echo ITEM --- "!item!"
-    rem type= BRIDGE, INDIV, or NESTED
-    set "type=%~2"
+    rem 4_obj_type= BRIDGE, INDIV, ROM, or NESTED
+    set "4_obj_type=%~2"
+    
 
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
     set "format=%~3"
@@ -55,18 +56,18 @@ rem echo ITEM --- "!item!"
     set "file_code=BRIDG"
 
    
-    REM if "!type!" equ "2" (
-    if "!type!" equ "INDIV" (
+    
+    if "!4_obj_type!" equ "INDIV" (
         set file=indivs.txt
         set "file_code=INDVS"
     )
 
-    if "!type!" equ "ROM" (
+    if "!4_obj_type!" equ "ROM" (
         set file=rom.txt
         set "file_code=ROM"
     )
 
-    if "!type!" equ "NESTED" (
+    if "!4_obj_type!" equ "NESTED" (
         rem have alternate
         set file=nested_line.txt
         set "file_code=NSTD_LN"
@@ -91,7 +92,7 @@ rem echo ITEM --- "!item!"
 
 
 
-    call ".\funcs\labels\sort\utils.bat" :prep_item_with_spaces "!type!" "!format!" "!is_blank!" "!orig_item!"
+    call ".\funcs\labels\sort\utils.bat" :prep_item_with_spaces "!4_obj_type!" "!format!" "!is_blank!" "!orig_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
     )
@@ -114,7 +115,6 @@ rem echo ITEM --- "!item!"
             set "rom=%%i"
         )
         if "!rom!|" equ "!item!" (
-        
             exit /b
         )
     )
@@ -124,19 +124,19 @@ rem echo ITEM --- "!item!"
 
     rem Saving the first instace of a bridge, indiv or nested label
     if not exist "!file!" (       
-        call :1st_instance_of_type "!type!" "!item!" "!is_blank!" "1" "!file_code!" "!item!" "!spaceless!" "!name!"
+        call :1st_instance_of_type "!4_obj_type!" "!item!" "!is_blank!" "1" "!file_code!" "!item!" "!spaceless!" "!name!"
         exit /b
     )
 
 
     rem last label of nested
     if "!format!" equ "OPN_STRTD" (
-        call :is_opn_started "!file_code!" "!type!" "!is_blank!"
+        call :is_opn_started "!file_code!" "!4_obj_type!" "!is_blank!"
         exit /b
     )
     
 
-    call :subsequents "!file_code!" "!format!" "!item!" "!type!" "!is_blank!" "!name!" "!spaceless!"
+    call :subsequents "!file_code!" "!format!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
 
     endlocal
 exit /b
@@ -149,7 +149,7 @@ exit /b
 
 :1st_instance_of_type
     setlocal
-    set "type=%~1"
+    set "4_obj_type=%~1"
     set "write_this=%~2"
     set "is_blank=%~3"
     set "qty=%~4"
@@ -204,8 +204,8 @@ exit /b
 
     
 
-    if "!type!" NEQ "NESTED" (
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!line!" "!is_blank!"
+    if "!4_obj_type!" NEQ "NESTED" (
+        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!line!" "!is_blank!"
     )
 
     endlocal
@@ -215,7 +215,7 @@ exit /b
 :is_opn_started
     setlocal
     set "code=%~1"
-    set "type=%~2"
+    set "4_obj_type=%~2"
     set "is_blank=%~3"
 
     if "!code!" equ "" ( exit /b )
@@ -285,7 +285,7 @@ exit /b
         set /a qty+=1
 
         echo !old_nested! > nested.txt
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!new_nested!" "!is_blank!"
+        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!new_nested!" "!is_blank!"
     endlocal
 exit /b
 
@@ -295,7 +295,7 @@ exit /b
     set "code=%~1"
     set "format=%~2"
     set "end_marked_item=%~3"
-    set "type=%~4"
+    set "4_obj_type=%~4"
     set "is_blank=%~5"
     set "name=%~6"
     set "orig_item=%~7"
@@ -335,8 +335,8 @@ exit /b
         set /a qty=%%i
     )
 
-    if "!type!" neq "NESTED" (
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!end_marked_item!" "!is_blank!"
+    if "!4_obj_type!" neq "NESTED" (
+        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!end_marked_item!" "!is_blank!"
     )
 
     if "!colct_path!" neq "" (

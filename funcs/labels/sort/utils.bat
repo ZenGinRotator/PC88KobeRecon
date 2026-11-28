@@ -167,7 +167,7 @@ rem use this function for label-indivs, and label-nested
 :item_into_file
     setlocal
     set "item=%~1"
-    set "format=%~2"
+    set "4_obj_type=%~2"
     set "code=%~3"
     set "name=%~4"
     set "orig_item=%~5"
@@ -209,7 +209,7 @@ rem use this function for label-indivs, and label-nested
     if "!code!" equ "LABEL_NESTED2" (
         set file=label_nested2.txt
         rem change NESTED to NESTED2, to avoid line separator
-        set "format=!format!2"
+        set "4_obj_type=!4_obj_type!2"
         set "colct_path=LABELS\NESTED"
 
     )
@@ -222,7 +222,7 @@ rem use this function for label-indivs, and label-nested
 
     set /a same_line=0
 
-    call :item_separator "!format!"
+    call :item_separator "!4_obj_type!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "same_line=%%i"
     )
