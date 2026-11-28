@@ -64,7 +64,6 @@ rem echo ID ITEM "!item!"
 
     set "type_args=!left!|!right!|!item!|!from_item!|"
     set "type_path=.\funcs\labels\type.bat"
-    rem call ".\funcs\labels\type.bat" :text_type "!left!" "!right!" "!item!" "!from_item!"
     call "!type_path!" :text_type "!type_args!"
 
 
@@ -77,8 +76,8 @@ rem echo ID ITEM "!item!"
     rem File name does not have any encapsulators.
     rem Therefore don't need to look for an encapped item.
     
-    if exist struct.txt (
-        for /f "tokens=2 delims=|" %%i in (struct.txt) do (
+    if exist encaptified.txt (
+        for /f "tokens=1 delims=|" %%i in (encaptified.txt) do (
             set "encap_item=%%i"
         )
     )

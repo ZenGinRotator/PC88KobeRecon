@@ -11,10 +11,6 @@ goto :eof
 
 :text_type
     setlocal
-    rem set "left=%~1"
-    rem set "right=%~2"
-    rem set "item=%~3"
-    rem set "from_item=%~4"
     set "type_args=%~1"
 
     set "left="
@@ -213,7 +209,7 @@ exit /b
         set "nest_status=NESTED"
         set "open_started=OPN_STRTD"
         set "format=!open_started!"
-        call :encap_struct "!open_started!" "!left!|!right!" "!from_item!"
+        call :encaptify "!open_started!" "!left!|!right!" "!from_item!"
     )
 
     call :prep_n_write "!nest_status!" "!format!"
@@ -264,7 +260,7 @@ exit /b
         set "format=CLSD"
     )
 
-    call :encap_struct "!format!" "!left!|!right!" "!from_item!"
+    call :encaptify "!format!" "!left!|!right!" "!from_item!"
     call :prep_n_write "!nest_status!" "!format!"
 
 
@@ -283,7 +279,7 @@ exit /b
 
     set "format=CLSD"
 
-    call :encap_struct "!format!" "!left!|!right!" "!from_item!"
+    call :encaptify "!format!" "!left!|!right!" "!from_item!"
     call :prep_n_write "!nest_status!" "!format!"
 
     endlocal
@@ -308,22 +304,20 @@ rem determine if encasulators are open-started, open-ended, or closed
 rem open-ended: "(label 1 label2 label N..." -> 1
 rem open-started: "label N-2, label N-1, label N)" -> 2
 rem closed: "(label 1, label 2, .... labelN)" -> 3
-:encap_struct
+:encaptify
     setlocal
     rem open-started, open-ended, or closed
-    set "type=%~1"
-    set "encap_set=%~2"
+    set "encap_type=%~1"
+    set "encaptors=%~2"
     set "labels=%~3"
-    
-    rem set "file_type=%~4"
 
     rem store ecapsulators: (), {}, or []
     set left=
     set right=
-    for /f "tokens=1 delims=|" %%i in ("!encap_set!") do (
+    for /f "tokens=1 delims=|" %%i in ("!encaptors!") do (
         set "left=%%i"
     )
-    for /f "tokens=2 delims=|" %%i in ("!encap_set!") do (
+    for /f "tokens=2 delims=|" %%i in ("!encaptors!") do (
         set "right=%%i"
     )
 
@@ -335,19 +329,18 @@ rem closed: "(label 1, label 2, .... labelN)" -> 3
 
 
     rem open-started, format=2
-    if "!type!" equ "OPN_STRTD" (
+    if "!encap_type!" equ "OPN_STRTD" (
         set "use=!labels!!right!"
     )
 
     rem closed, format=3
-    if "!type!" equ "CLSD" (
+    if "!encap_type!" equ "CLSD" (
         set "use=!left!!labels!!right!"
     )
 
    
-
-    rem echo ENCAP STRUCT "!use!"
-    echo "|!use!|" > struct.txt
+    set "use=!use!|"
+    echo !use! > encaptified.txt
     
     endlocal
 exit /b

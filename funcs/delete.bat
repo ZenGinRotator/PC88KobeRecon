@@ -43,7 +43,8 @@ goto :eof
     if exist last_char.txt ( del last_char.txt )
     if exist construct.txt ( del construct.txt )
     if exist type.txt ( del type.txt )
-    if exist struct.txt ( del struct.txt )
+
+    if exist encaptified.txt ( del encaptified.txt )
     if exist format.txt ( del format.txt )
     if exist token.txt ( del token.txt )
     if exist optn_bridges.txt ( del optn_bridges.txt )
