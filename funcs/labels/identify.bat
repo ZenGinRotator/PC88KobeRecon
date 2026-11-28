@@ -25,12 +25,34 @@ goto :eof
 
 :id_label
     setlocal
-    set "left=%~1"
-    set "right=%~2"
-    set "item=%~3"
-    set "from_item=%~4"
-    set "name=%~5"
+    rem set "left=%~1"
+    rem set "right=%~2"
+    rem set "item=%~3"
+    rem set "from_item=%~4"
+    rem set "name=%~5"
     
+    set "identifs=%~1"
+    set "left="
+    set "right="
+    set "item="
+    set "from_item="
+    set "name="
+    
+    for /f "tokens=1 delims=|" %%i in ("!identifs!") do (
+        set "left=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!identifs!") do (
+        set "right=%%i"
+    )
+    for /f "tokens=3 delims=|" %%i in ("!identifs!") do (
+        set "item=%%i"
+    )
+    for /f "tokens=4 delims=|" %%i in ("!identifs!") do (
+        set "from_item=%%i"
+    )
+    for /f "tokens=5 delims=|" %%i in ("!identifs!") do (
+        set "name=%%i"
+    )
 
     set status=
     set encap_item=
@@ -40,7 +62,10 @@ rem echo ID ITEM "!item!"
 
     if exist type.txt ( del type.txt )
 
-    call ".\funcs\labels\type.bat" :text_type "!left!" "!right!" "!item!" "!from_item!"
+    set "type_args=!left!|!right!|!item!|!from_item!|"
+    set "type_path=.\funcs\labels\type.bat"
+    rem call ".\funcs\labels\type.bat" :text_type "!left!" "!right!" "!item!" "!from_item!"
+    call "!type_path!" :text_type "!type_args!"
 
 
     rem type.txt contains BRIDGE, INDIV, OR NESTED
@@ -100,8 +125,8 @@ rem echo ID ITEM "!item!"
          set "spaceless=!from_item!"
 rem          echo ITEM "!item!"
     )
-    echo FROM "!from_item!"
-    echo SPACELESS "!spaceless!"
+    rem echo FROM "!from_item!"
+    rem echo SPACELESS "!spaceless!"
     if "!spaceless!" equ " " (
         rem exit /b
     )

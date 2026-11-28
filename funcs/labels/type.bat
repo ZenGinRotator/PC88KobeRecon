@@ -11,13 +11,31 @@ goto :eof
 
 :text_type
     setlocal
-    set "left=%~1"
-    set "right=%~2"
-    set "item=%~3"
+    rem set "left=%~1"
+    rem set "right=%~2"
+    rem set "item=%~3"
+    rem set "from_item=%~4"
+    set "type_args=%~1"
+
+    set "left="
+    set "right="
+    set "item="
+
+    for /f "tokens=1 delims=|" %%i in ("!type_args!") do (
+        set "left=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!type_args!") do (
+        set "right=%%i"
+    )
+    for /f "tokens=3 delims=|" %%i in ("!type_args!") do (
+        set "item=%%i"
+    )
+    for /f "tokens=4 delims=|" %%i in ("!type_args!") do (
+        set "from_item=%%i"
+    )
 
 
-
-    set "from_item=%~4"
+    
 rem echo CALL TEXT_TYPE
 rem ECHO "!left!"
 rem echo "!right!"
@@ -69,9 +87,9 @@ rem echo "!from_item!"
 
 
     rem variables representative of text previously collected using token values
-    set first=
-    set sec=
-    set third=
+    set "first="
+    set "sec="
+    set "third="
 
 
     call :3_parts "!item!" "!left!"
@@ -87,8 +105,6 @@ rem echo "!from_item!"
     
     
     REM save whether string is bridge, nested, or indiv encapsulator
-    set nest_status=
-
 
 
     rem applies to bridge B, last nested label L, 
@@ -145,53 +161,6 @@ exit /b
 
 
 
-rem determine if encasulators are open-started, open-ended, or closed
-rem open-ended: "(label 1 label2 label N..." -> 1
-rem open-started: "label N-2, label N-1, label N)" -> 2
-rem closed: "(label 1, label 2, .... labelN)" -> 3
-:encap_struct
-    setlocal
-    rem open-started, open-ended, or closed
-    set "type=%~1"
-    set "encap_set=%~2"
-    set "labels=%~3"
-    
-    rem set "file_type=%~4"
-
-    rem store ecapsulators: (), {}, or []
-    set left=
-    set right=
-    for /f "tokens=1 delims=|" %%i in ("!encap_set!") do (
-        set "left=%%i"
-    )
-    for /f "tokens=2 delims=|" %%i in ("!encap_set!") do (
-        set "right=%%i"
-    )
-
-
-    rem bridge only, format=0
-
-    rem open-ended, format=1
-    set "use=!left!!labels!"
-
-
-    rem open-started, format=2
-    if "!type!" equ "OPN_STRTD" (
-        set "use=!labels!!right!"
-    )
-
-    rem closed, format=3
-    if "!type!" equ "CLSD" (
-        set "use=!left!!labels!!right!"
-    )
-
-   
-
-    rem echo ENCAP STRUCT "!use!"
-    echo "|!use!|" > struct.txt
-    
-    endlocal
-exit /b
 
 
 rem Identify whether item has:
@@ -331,5 +300,54 @@ exit /b
     if exist format.txt ( del format.txt )
     echo !format! > format.txt
 
+    endlocal
+exit /b
+
+
+rem determine if encasulators are open-started, open-ended, or closed
+rem open-ended: "(label 1 label2 label N..." -> 1
+rem open-started: "label N-2, label N-1, label N)" -> 2
+rem closed: "(label 1, label 2, .... labelN)" -> 3
+:encap_struct
+    setlocal
+    rem open-started, open-ended, or closed
+    set "type=%~1"
+    set "encap_set=%~2"
+    set "labels=%~3"
+    
+    rem set "file_type=%~4"
+
+    rem store ecapsulators: (), {}, or []
+    set left=
+    set right=
+    for /f "tokens=1 delims=|" %%i in ("!encap_set!") do (
+        set "left=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!encap_set!") do (
+        set "right=%%i"
+    )
+
+
+    rem bridge only, format=0
+
+    rem open-ended, format=1
+    set "use=!left!!labels!"
+
+
+    rem open-started, format=2
+    if "!type!" equ "OPN_STRTD" (
+        set "use=!labels!!right!"
+    )
+
+    rem closed, format=3
+    if "!type!" equ "CLSD" (
+        set "use=!left!!labels!!right!"
+    )
+
+   
+
+    rem echo ENCAP STRUCT "!use!"
+    echo "|!use!|" > struct.txt
+    
     endlocal
 exit /b

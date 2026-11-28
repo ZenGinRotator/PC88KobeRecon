@@ -271,7 +271,7 @@ rem use this function for label-indivs, and label-nested
     rem add the file name to its respective directory, as indicated within 
     rem     funcs\labels\sort\collect.bat
     if "!colct_path!" neq "" (
-    echo + "!colct_path!\!orig_item!\!name!"
+    rem echo + "!colct_path!\!orig_item!\!name!"
     )
     endlocal
 exit /b
