@@ -132,7 +132,7 @@ exit /b
     call ".\funcs\encaps\chars.bat" :first_n_last "!name!" ""
     
     for /f "tokens=*" %%i in (chars.txt) do (
-        echo CHARS.TXT "%%i"
+        REM echo CHARS.TXT "%%i"
     )
 
     for /f "tokens=1 delims=|" %%i in (chars.txt) do (

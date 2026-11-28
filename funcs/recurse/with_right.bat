@@ -30,6 +30,7 @@ goto :eof
     setlocal
     set "dois=%~1"
     set "encap_type=%~2"
+    set "name=%~3"
     
     
 rem ECHO doir bridge *
@@ -111,7 +112,7 @@ rem echo APPENDED "!item!\"
     
 
     
-    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!"
+    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!" "!name!"
     set /a token+=1
     
 
@@ -119,7 +120,7 @@ rem echo APPENDED "!item!\"
     set "o1s=!optn1_left!|!optn1_right!"
     set "o2s=!optn2_left!|!optn2_right!"
     set "dois=!token!|!primes!|!item!|!o1s!|!o2s!"
-    call :DOIR_BRIDGE "!dois!" "!encap_type!"
+    call :DOIR_BRIDGE "!dois!" "!encap_type!" "!name!"
     endlocal
 exit /b
 

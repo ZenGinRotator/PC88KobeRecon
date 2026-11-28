@@ -138,8 +138,8 @@ goto :eof
         
         
         set "encap_type=O1"
-              
-        call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!dois!" "!encap_type!"
+
+        call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!dois!" "!encap_type!" "!name!"
 
     ) 
     rem else (   
@@ -154,7 +154,7 @@ goto :eof
     REM This function can correctly identify bridges, indivs, or nested labels
     rem     when delimiting use left & right primary encapsulators
     set "encap_type=P"
-    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!
+    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!" "!name!"
     
 
 

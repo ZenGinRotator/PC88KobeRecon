@@ -29,6 +29,7 @@ goto :eof
     set "right=%~2"
     set "item=%~3"
     set "from_item=%~4"
+    set "name=%~5"
     
 
     set status=
@@ -86,8 +87,27 @@ rem echo ID ITEM "!item!"
         )
     )
 
+    rem echo FROM ITEM "!from_item!"
+    rem echo SORT ITEM "!sort_item!"
+    rem Rove the spaces from the item
+    set "spaceless="
+    call ".\funcs\labels\sort\utils.bat" :rec_remove_spaces "!code!" "!from_item!"
+    for /f "tokens=1 delims=|" %%i in (return.txt) do (
+        set "spaceless=%%i"
+    )
+
+    if "!spaceless!" equ " " (
+         set "spaceless=!from_item!"
+rem          echo ITEM "!item!"
+    )
+    echo FROM "!from_item!"
+    echo SPACELESS "!spaceless!"
+    if "!spaceless!" equ " " (
+        rem exit /b
+    )
+
     rem Collecting uncapped labels
-    call ".\funcs\labels\sort\unencapped.bat" :labels "!from_item!" "!status!"
+    call ".\funcs\labels\sort\unencapped.bat" :labels "!from_item!" "!status!" "!name!" "!spaceless!"
 
     rem exclude bridge that contains an optional chars
     rem Within 2nd or 3rd call of this recursive function,
@@ -97,7 +117,7 @@ rem echo ID ITEM "!item!"
     
 
     rem Collecting encapsulated labels
-    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!status!" "!format!"
+    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!status!" "!format!" "!name!" "!spaceless!"
 
     rem reconstruct file name here in realtime
     call ".\funcs\verify\realtime.bat" :reconstruct "!sort_item!"

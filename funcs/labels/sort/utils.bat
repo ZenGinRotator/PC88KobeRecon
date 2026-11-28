@@ -169,14 +169,18 @@ rem use this function for label-indivs, and label-nested
     set "item=%~1"
     set "format=%~2"
     set "code=%~3"
+    set "name=%~4"
+    set "orig_item=%~5"
 
-    
+    set "colct_path="
     set "file="
     if "!code!" equ "BRIDG" (
         set file=bridges.txt
+        SET "colct_path=LABELS\BRIDGES"
     )
     if "!code!" equ "INDVS" (
         set file=indivs.txt
+        
     )
     if "!code!" equ "NSTD" (
         set file=nested.txt
@@ -194,16 +198,20 @@ rem use this function for label-indivs, and label-nested
 
     if "!code!" equ "LABEL_NESTED" (
         set file=label_nested.txt
+        
     )
 
     if "!code!" equ "LABEL_INDIV" (
         set file=label_indiv.txt
+        SET "colct_path=LABELS\INDIVS"
     )
 
     if "!code!" equ "LABEL_NESTED2" (
         set file=label_nested2.txt
         rem change NESTED to NESTED2, to avoid line separator
         set "format=!format!2"
+        set "colct_path=LABELS\NESTED"
+
     )
 
     if "!file!" equ "" (
@@ -250,7 +258,7 @@ rem use this function for label-indivs, and label-nested
 
     set "old=!old!!item!"
     
-    
+    rem Need qty for numbered entry liste within positions.txt
     set /a qty+=1
     
 
@@ -258,6 +266,13 @@ rem use this function for label-indivs, and label-nested
 
     echo !qty! > return.txt
 
+
+
+    rem add the file name to its respective directory, as indicated within 
+    rem     funcs\labels\sort\collect.bat
+    if "!colct_path!" neq "" (
+    echo + "!colct_path!\!orig_item!\!name!"
+    )
     endlocal
 exit /b
 
@@ -277,8 +292,8 @@ exit /b
 
     set "return_this=F|"
     if "!do_it!" equ "0" (
-        echo !return_this! > return.txt
-        exit /b
+         echo !return_this! > return.txt
+         exit /b
     )
 
     set "mod="
@@ -287,8 +302,10 @@ exit /b
         set "mod=%%i|"
     )
 
+    
+    rem if "!mod!" neq " |" (
     echo !mod! > return.txt
-
+    rem )
 
     endlocal
 exit /b
@@ -306,9 +323,12 @@ exit /b
     )
 
     if "!item!" equ " " (
+        rem if "!token!" neq "1" (
         set "saved=!saved!|"
         echo !saved! > return.txt
+        
         exit /b
+        rem )
     )
 
     if "!saved!" equ "" (

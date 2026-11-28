@@ -65,7 +65,7 @@ goto :eof
         exit /b
     )
 
-    call "funcs\labels\sort\encapped.bat" :labels "!rom!" "ROM" "RM"
+    call "funcs\labels\sort\encapped.bat" :labels "!rom!" "ROM" "RM" "!name!"
 
 
     endlocal

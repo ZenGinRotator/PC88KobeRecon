@@ -32,6 +32,7 @@ goto :eof
         rem ECHO * doil 2 *
     set "doils2=%~1"
     set "encap_type=%~2"
+    set "name=%~3"
    
     
 
@@ -172,7 +173,7 @@ goto :eof
                 set "doils=1|!primes!|!from_item!|!o1s!|!o2s!"
                 
 
-                call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!doils!" "O2"
+                call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!doils!" "O2" "!name!"
             )
 
         )
@@ -181,7 +182,7 @@ goto :eof
     
     
     if "!last_char!" equ "" (
-        call ".\funcs\labels\identify.bat" :id_label "!left!" "!right!" "!item!" "!from_item!"
+        call ".\funcs\labels\identify.bat" :id_label "!left!" "!right!" "!item!" "!from_item!" "!name!"
     ) 
 
     
@@ -204,7 +205,7 @@ goto :eof
     set "o1s=!optn1_left!|!optn1_right!"
     set "o2s=!optn2_left!|!optn2_right!"
     set "doils2=!ttoken!|!primes!|!item!|!o1s!|!o2s!"
-    call :rec_left "!doils2!" "!encap_type!"
+    call :rec_left "!doils2!" "!encap_type!" "!name!"
 
     endlocal
 exit /b

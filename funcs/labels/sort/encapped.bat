@@ -33,12 +33,13 @@ rem echo ITEM --- "!item!"
 
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
     set "format=%~3"
-    
+    set "name=%~4"
+    set "spaceless=%~5"
     
    
     set "orig_item=!item!"
 
-    rem ECHO item "!item!"
+    rem echo encapped/labels "!name!"
     
 
     SET "is_blank="
@@ -84,6 +85,8 @@ rem echo ITEM --- "!item!"
         )
     )
 
+    set "rom_item=!item!"
+
 
 
 
@@ -111,13 +114,17 @@ rem echo ITEM --- "!item!"
             set "rom=%%i"
         )
         if "!rom!|" equ "!item!" (
+        
             exit /b
         )
     )
 
-    rem Saving the first instace of a 
+    
+  
+
+    rem Saving the first instace of a bridge, indiv or nested label
     if not exist "!file!" (       
-        call :1st_instance_of_type "!type!" "!item!" "!is_blank!" "1" "!file_code!" "!item!"
+        call :1st_instance_of_type "!type!" "!item!" "!is_blank!" "1" "!file_code!" "!item!" "!spaceless!" "!name!"
         exit /b
     )
 
@@ -129,7 +136,7 @@ rem echo ITEM --- "!item!"
     )
     
 
-    call :subsequents "!file_code!" "!format!" "!item!" "!type!" "!item!" "!is_blank!"
+    call :subsequents "!file_code!" "!format!" "!item!" "!type!" "!is_blank!" "!name!" "!spaceless!"
 
     endlocal
 exit /b
@@ -148,17 +155,22 @@ exit /b
     set "qty=%~4"
     set "code=%~5"
     set "line=%~6"
-
+    set "rom_item=%~7"
+    set "name=%~8"
+     rem echo FIRST INSTANCE NAME "!name!"
     
     if "!code!" equ "" ( exit /b )
 
     set "file="
+    set "colct_path="
     if "!code!" equ "BRIDG" (
         set file=bridges.txt
+        set "colct_path=LABELS\BRIDGES"
     )
 
     if "!code!" equ "ROM" (
         set file=rom.txt
+        set "colct_path=LABELS\ROMS"
     )
 
     if "!code!" equ "INDVS" (
@@ -183,7 +195,14 @@ exit /b
     )
 
 
+
+
     echo !write_this! > !file!
+    if "!colct_path!" neq "" (
+    Echo - "!colct_path!\!rom_item!\!name!"
+    )
+
+    
 
     if "!type!" NEQ "NESTED" (
         call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!line!" "!is_blank!"
@@ -275,18 +294,19 @@ exit /b
 
     set "code=%~1"
     set "format=%~2"
-    set "item=%~3"
-    rem echo item 1 "!item!"
+    set "end_marked_item=%~3"
     set "type=%~4"
-    set "item=%~5"
-    rem echo item 2 "!item!"
-    set "is_blank=%~6"
+    set "is_blank=%~5"
+    set "name=%~6"
+    set "orig_item=%~7"
     
     if "!code!" equ "" ( exit /b )
 
     set "file="
+    set "colct_path="
     if "!code!" equ "BRIDG" (
         set file=bridges.txt
+        set "colct_path=LABELS\BRIDGES"
     )
     if "!code!" equ "INDVS" (
         set file=indivs.txt
@@ -310,13 +330,17 @@ exit /b
     )
 
     set /a qty=0
-    call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!format!" "!code!"
+    call ".\funcs\labels\sort\utils.bat" :item_into_file "!end_marked_item!" "!format!" "!code!" "!name!" "!orig_item!"
     for /f "tokens=*" %%i in (return.txt) do (
         set /a qty=%%i
     )
 
     if "!type!" neq "NESTED" (
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!item!" "!is_blank!"
+        call ".\funcs\labels\sort\utils.bat" :positions_list "!type!" "!qty!" "!end_marked_item!" "!is_blank!"
+    )
+
+    if "!colct_path!" neq "" (
+        rem echo SUB - "!colct_path!\!item!\!name!"
     )
 
 
