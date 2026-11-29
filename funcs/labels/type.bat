@@ -204,15 +204,15 @@ exit /b
 
     set "4_obj_type=BRIDGE"
     set "bridge=BRDG"
-    set "format=!bridge!"
+    set "nest_type=!bridge!"
     if exist is_nested.txt (
         set "4_obj_type=NESTED"
         set "open_started=OPN_STRTD"
-        set "format=!open_started!"
+        set "nest_type=!open_started!"
         call :encaptify "!open_started!" "!left!|!right!" "!from_item!"
     )
 
-    call :prep_n_write "!4_obj_type!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!nest_type!"
 
     endlocal
 exit /b
@@ -223,15 +223,15 @@ exit /b
 
     set "4_obj_type=BRIDGE"
     set "bridge=BRDG"
-    set "format=!bridge!"
+    set "nest_type=!bridge!"
 
     if exist is_nested.txt (
         set "4_obj_type=NESTED"
         set "nested=BRDG"
-        set "format=!nested!"        
+        set "nest_type=!nested!"        
     )
     
-    call :prep_n_write "!4_obj_type!" "!format!"
+    call :prep_n_write "!4_obj_type!" "!nest_type!"
     endlocal
 exit /b
 
@@ -245,23 +245,23 @@ exit /b
     set "third=%~4"
 
 
-    rem set "format=(indiv)"
-    set "format=CLSD"
+    rem set "nest_type=(indiv)"
+    set "nest_type=CLSD"
     set "4_obj_type=INDIV"
 
     if "!third!" neq " " (
-        set "format=OPN_ENDD"
+        set "nest_type=OPN_ENDD"
         set "4_obj_type=NESTED"
     )
 
     if exist is_nested.txt (
         set "4_obj_type=NESTED"
-        rem set "format=(NESTED)"
-        set "format=CLSD"
+        rem set "nest_type=(NESTED)"
+        set "nest_type=CLSD"
     )
 
-    call :encaptify "!format!" "!left!|!right!" "!from_item!"
-    call :prep_n_write "!4_obj_type!" "!format!"
+    call :encaptify "!nest_type!" "!left!|!right!" "!from_item!"
+    call :prep_n_write "!4_obj_type!" "!nest_type!"
 
 
     endlocal
@@ -277,10 +277,10 @@ exit /b
     set "4_obj_type=NESTED"
     ECHO "" > is_nested.txt
 
-    set "format=CLSD"
+    set "nest_type=CLSD"
 
-    call :encaptify "!format!" "!left!|!right!" "!from_item!"
-    call :prep_n_write "!4_obj_type!" "!format!"
+    call :encaptify "!nest_type!" "!left!|!right!" "!from_item!"
+    call :prep_n_write "!4_obj_type!" "!nest_type!"
 
     endlocal
 exit /b
@@ -289,12 +289,12 @@ exit /b
     setlocal
 
     set "4_obj_type=%~1|"
-    set "format=%~2|"
+    set "nest_type=%~2|"
 
     echo !4_obj_type! > 4_obj_type.txt
 
-    if exist format.txt ( del format.txt )
-    echo !format! > format.txt
+    if exist nest_type.txt ( del nest_type.txt )
+    echo !nest_type! > nest_type.txt
 
     endlocal
 exit /b
@@ -322,18 +322,18 @@ rem closed: "(label 1, label 2, .... labelN)" -> 3
     )
 
 
-    rem bridge only, format=0
+    rem bridge only
 
-    rem open-ended, format=1
+    rem open-ended
     set "use=!left!!labels!"
 
 
-    rem open-started, format=2
+    rem open-started
     if "!encap_type!" equ "OPN_STRTD" (
         set "use=!labels!!right!"
     )
 
-    rem closed, format=3
+    rem closed
     if "!encap_type!" equ "CLSD" (
         set "use=!left!!labels!!right!"
     )

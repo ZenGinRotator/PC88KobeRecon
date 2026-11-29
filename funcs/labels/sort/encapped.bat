@@ -34,7 +34,7 @@ rem echo ITEM --- "!item!"
     
 
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
-    set "format=%~3"
+    set "nest_type=%~3"
     set "name=%~4"
     set "spaceless=%~5"
     
@@ -93,7 +93,7 @@ rem echo ITEM --- "!item!"
 
 
 
-    call ".\funcs\labels\sort\utils\spaces.bat" :prep_item_with_spaces "!4_obj_type!" "!format!" "!is_blank!" "!orig_item!"
+    call ".\funcs\labels\sort\utils\spaces.bat" :prep_item_with_spaces "!4_obj_type!" "!nest_type!" "!is_blank!" "!orig_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
     )
@@ -131,13 +131,13 @@ rem echo ITEM --- "!item!"
 
 
     rem last label of nested
-    if "!format!" equ "OPN_STRTD" (
+    if "!nest_type!" equ "OPN_STRTD" (
         call :is_opn_started "!file_code!" "!4_obj_type!" "!is_blank!"
         exit /b
     )
     
 
-    call :subsequents "!file_code!" "!format!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
+    call :subsequents "!file_code!" "!nest_type!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
 
     endlocal
 exit /b
@@ -295,7 +295,7 @@ exit /b
     setlocal
 
     set "code=%~1"
-    set "format=%~2"
+    set "nest_type=%~2"
     set "end_marked_item=%~3"
     set "4_obj_type=%~4"
     set "is_blank=%~5"
@@ -334,7 +334,7 @@ exit /b
     set /a qty=0
     
     set "gets_path=.\funcs\labels\sort\utils\file.bat"
-    call "!gets_path!" :gets_item "!end_marked_item!" "!format!" "!code!" "!name!" "!orig_item!"
+    call "!gets_path!" :gets_item "!end_marked_item!" "!nest_type!" "!code!" "!name!" "!orig_item!"
     for /f "tokens=*" %%i in (return.txt) do (
         set /a qty=%%i
     )

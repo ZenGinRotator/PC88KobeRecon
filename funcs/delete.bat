@@ -47,7 +47,10 @@ goto :eof
     if exist 4_obj_type.txt ( del 4_obj_type.txt )
 
     if exist encaptified.txt ( del encaptified.txt )
+    
     if exist format.txt ( del format.txt )
+    if exist nest_type.txt ( del nest_type.txt )
+
     if exist token.txt ( del token.txt )
     if exist optn_bridges.txt ( del optn_bridges.txt )
     if exist nested_line.txt ( del nested_line.txt )

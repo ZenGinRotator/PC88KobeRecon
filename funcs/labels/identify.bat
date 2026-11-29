@@ -61,7 +61,7 @@ goto :eof
 rem echo ID ITEM "!item!"
  
 
-    if exist type.txt ( del type.txt )
+    rem if exist type.txt ( del type.txt )
 
     set "type_args=!left!|!right!|!item!|!from_item!|"
     set "type_path=.\funcs\labels\type.bat"
@@ -85,9 +85,9 @@ rem echo ID ITEM "!item!"
     )
 
     REM nested_type=
-    set format=
-    for /f "tokens=1 delims=|" %%i in (format.txt) do (
-        set "format=%%i"
+    set nest_type=
+    for /f "tokens=1 delims=|" %%i in (nest_type.txt) do (
+        set "nest_type=%%i"
     )
 
 
@@ -144,7 +144,7 @@ rem          echo ITEM "!item!"
     
 
     rem Collecting encapsulated labels
-    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!4_obj_type!" "!format!" "!name!" "!spaceless!"
+    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!4_obj_type!" "!nest_type!" "!name!" "!spaceless!"
 
     rem reconstruct file name here in realtime
     call ".\funcs\verify\realtime.bat" :reconstruct "!sort_item!"
