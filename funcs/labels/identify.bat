@@ -69,7 +69,7 @@ rem echo ID ITEM "!item!"
 
 
     rem type.txt contains BRIDGE, INDIV, OR NESTED
-    rem 4_obj_type
+    rem 4_obj_type=ROM, INDIV, NESTED, BRIDGE
     for /f "tokens=1 delims=|" %%i in (4_obj_type.txt) do (
         set "4_obj_type=%%i"
     )    
@@ -84,6 +84,7 @@ rem echo ID ITEM "!item!"
         )
     )
 
+    REM nested_type=
     set format=
     for /f "tokens=1 delims=|" %%i in (format.txt) do (
         set "format=%%i"
@@ -117,7 +118,7 @@ rem echo ID ITEM "!item!"
     rem echo SORT ITEM "!sort_item!"
     rem Rove the spaces from the item
     set "spaceless="
-    call ".\funcs\labels\sort\utils.bat" :rec_remove_spaces "!code!" "!from_item!"
+    call ".\funcs\labels\sort\utils\spaces.bat" :rec_remove_spaces "!code!" "!from_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "spaceless=%%i"
     )

@@ -1,0 +1,179 @@
+setlocal EnableDelayedExpansion
+set delimtxt=delimited.txt
+
+set "end_mark=|"
+set brk=^
+
+
+
+call %*
+
+goto :eof
+
+
+
+
+
+:is_item_all_spaces
+    setlocal
+
+    rem is:
+    rem     bridge of at least 1 character,
+    rem     indiv {label 1},
+    rem     part of nested group {label 1, {label 2}, {label 3 }, ... label n},
+    rem     or bridge of 1 or more spaces (ex: " ", "          ")
+    set "item_from_name=%~1"
+
+    set /a space_qty=0
+
+    call ".\funcs\utils.bat" :delim_with_char "1" " " "!item_from_name!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        if "%%i" equ " " (
+            set /a space_qty+=1
+        )
+    )
+
+    set "is_blank="
+    if "!space_qty!" equ "1" (
+        set "is_blank=T"
+    )
+
+    set "is_blank=!is_blank!|"
+
+    if exist return.txt ( del return.txt )
+
+    echo !is_blank! > return.txt
+
+    endlocal
+exit /b
+
+
+
+
+:prep_item_with_spaces
+    setlocal
+    rem object from name, can be:
+    rem     NESTED
+    rem     INDIV
+    rem     BRIDGE
+    set "obj=%~1"
+
+    rem encap style, can be:
+    rem     {label 1
+    rem     {label L}, 1 < L < n
+    rem     {label n}
+    set "encap=%~2"
+    rem boolean flag 
+    set "is_blank=%~3"
+
+    rem item from name
+    set "item=%~4"
+
+    set "use=!space_saver!!item!"
+
+    if "!obj!" EQU "NESTED" (
+
+        if "!encap!" equ "OPN_ENDD" (
+            set "use=!space_saver!!item!"
+        )
+
+        if "!encap!" equ "CLSD" (
+            set "use=!item!"
+        )
+
+        if "!encap!" equ "OPN_STRTD" (
+            set "use=!item!"
+        )
+    )
+
+
+
+    if "!is_blank!" neq " " (
+        set "use=!space_saver!!item!!end_mark!"
+        if exist is_nested.txt (
+            set "use=!item!!end_mark!"
+        )
+    )
+
+    set "use=!use!!end_mark!"
+
+    if exist return.txt ( del return.txt )
+    echo !use! > return.txt
+    endlocal
+exit /b
+
+
+
+
+
+
+
+
+
+:rec_remove_spaces
+    setlocal
+
+    set "code=%~1"
+    set "item=%~2"
+
+    set /a do_it=0
+    if "!code!" equ "LABEL_NESTED" (
+        set /a do_it+=1
+    )
+    if "!code!" equ "LABEL_NESTED2" (
+        set /a do_it+=1
+    )
+
+    set "return_this=F|"
+    if "!do_it!" equ "0" (
+         echo !return_this! > return.txt
+         exit /b
+    )
+
+    set "mod="
+    call :rec_blank "1" "!item!" ""
+    for /f "tokens=1 delims=|" %%i in (return.txt) do (
+        set "mod=%%i|"
+    )
+
+    
+    rem if "!mod!" neq " |" (
+    echo !mod! > return.txt
+    rem )
+
+    endlocal
+exit /b
+
+:rec_blank
+    setlocal
+    set "token=%~1"
+    set "phrase=%~2"
+    set "saved=%~3"
+
+    set "item="
+    call ".\funcs\utils.bat" :delim_with_char "!token!" " " "!phrase!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "item=%%i"
+    )
+
+    if "!item!" equ " " (
+        rem if "!token!" neq "1" (
+        set "saved=!saved!|"
+        echo !saved! > return.txt
+        
+        exit /b
+        rem )
+    )
+
+    if "!saved!" equ "" (
+        set "saved=!item!"
+    ) else (
+        set "saved=!saved! !item!"
+    )
+    
+    set /a token+=1
+    call :rec_blank "!token!" "!phrase!" "!saved!"
+
+    endlocal
+exit /b
+

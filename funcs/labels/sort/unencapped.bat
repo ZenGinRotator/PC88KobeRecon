@@ -3,6 +3,8 @@ set brk=^
 
 
 
+set "gets_path=.\funcs\labels\sort\utils\file.bat"
+
 
 call %*
 
@@ -52,7 +54,8 @@ goto :eof
     rem     labels belonging to the same group, and each
     rem     group is placed on its own line in txt file.
     rem echo -----------------
-    call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
+    
+    call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
 
     rem This function places each nested label belonging to
     rem     the same group, on its own line.
@@ -64,8 +67,7 @@ goto :eof
     rem g2_label3
     if "!code!" equ "LABEL_NESTED" (
         set "code=!code!2"
-        rem echo ================
-        call ".\funcs\labels\sort\utils.bat" :item_into_file "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
+        call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
     )
 
     

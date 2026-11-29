@@ -1,6 +1,7 @@
 setlocal EnableDelayedExpansion
 set "space_saver=#"
 set "end_mark=|"
+set "positn_path=.\funcs\labels\sort\utils\positions.bat"
 set brk=^
 
 
@@ -44,7 +45,7 @@ rem echo ITEM --- "!item!"
     
 
     SET "is_blank="
-    call ".\funcs\labels\sort\utils.bat" :is_item_all_spaces "!item!"
+    call ".\funcs\labels\sort\utils\spaces.bat" :is_item_all_spaces "!item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "is_blank=%%i"
     )
@@ -92,7 +93,7 @@ rem echo ITEM --- "!item!"
 
 
 
-    call ".\funcs\labels\sort\utils.bat" :prep_item_with_spaces "!4_obj_type!" "!format!" "!is_blank!" "!orig_item!"
+    call ".\funcs\labels\sort\utils\spaces.bat" :prep_item_with_spaces "!4_obj_type!" "!format!" "!is_blank!" "!orig_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
     )
@@ -205,7 +206,7 @@ exit /b
     
 
     if "!4_obj_type!" NEQ "NESTED" (
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!line!" "!is_blank!"
+        call "!positn_path!" :list "!4_obj_type!" "!qty!" "!line!" "!is_blank!"
     )
 
     endlocal
@@ -285,7 +286,8 @@ exit /b
         set /a qty+=1
 
         echo !old_nested! > nested.txt
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!new_nested!" "!is_blank!"
+    
+        call "!positn_path!" :list "!4_obj_type!" "!qty!" "!new_nested!" "!is_blank!"
     endlocal
 exit /b
 
@@ -330,13 +332,15 @@ exit /b
     )
 
     set /a qty=0
-    call ".\funcs\labels\sort\utils.bat" :item_into_file "!end_marked_item!" "!format!" "!code!" "!name!" "!orig_item!"
+    
+    set "gets_path=.\funcs\labels\sort\utils\file.bat"
+    call "!gets_path!" :gets_item "!end_marked_item!" "!format!" "!code!" "!name!" "!orig_item!"
     for /f "tokens=*" %%i in (return.txt) do (
         set /a qty=%%i
     )
 
     if "!4_obj_type!" neq "NESTED" (
-        call ".\funcs\labels\sort\utils.bat" :positions_list "!4_obj_type!" "!qty!" "!end_marked_item!" "!is_blank!"
+        call "!positn_path!" :list "!4_obj_type!" "!qty!" "!end_marked_item!" "!is_blank!"
     )
 
     if "!colct_path!" neq "" (
