@@ -184,7 +184,6 @@ goto :eof
     if "!last_char!" equ "" (
         set "id_path=.\funcs\labels\identify.bat"
         set "identfs=!left!|!right!|!item!|!from_item!|!name!|"
-        rem call ".\funcs\labels\identify.bat" :id_label "!identfs!"
         call "!id_path!" :id_label "!identfs!"
     ) 
 

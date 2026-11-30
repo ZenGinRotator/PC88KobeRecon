@@ -123,7 +123,7 @@ rem echo ID ITEM "!item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "spaceless=%%i"
     )
-
+echo SPACELSES "!spaceless!"
     if "!spaceless!" equ " " (
          set "spaceless=!from_item!"
 rem          echo ITEM "!item!"

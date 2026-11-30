@@ -26,32 +26,19 @@ rem Use this function to save bridges, indivs, or nested labels
     setlocal
 
     
-    rem partially or fully encapsulated label, OR BRIDGE
-    rem set "item=%~1"
-
-    rem 4_obj_type= BRIDGE, INDIV, ROM, or NESTED
-    rem  set "4_obj_type=%~2"
-    
-
-    rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
-    rem  set "nest_type=%~3"
-    rem  set "name=%~4"
-    rem  set "spaceless=%~5"
-
-   rem ---------------------------------------------------
     set "encl_args=%~1"
     
     rem partially or fully encapsulated label, OR BRIDGE
-    rem set "item="
+    set "item="
     
     rem 4_obj_type= BRIDGE, INDIV, ROM, or NESTED
-    rem set "4_obj_type="
+    set "4_obj_type="
 
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
-    rem set "nest_type="
-    rem set "name="
-    rem set "spaceless="
-    echo ARGS "!encl_args!"
+    set "nest_type="
+    set "name="
+    set "spaceless="
+    
     for /f "tokens=1 delims=|" %%i in ("!encl_args!") do (
         set "item=%%i"
     )
@@ -77,7 +64,8 @@ rem Use this function to save bridges, indivs, or nested labels
     
 
     SET "is_blank="
-    call ".\funcs\labels\sort\utils\spaces.bat" :is_item_all_spaces "!item!"
+    set "isap=.\funcs\labels\sort\utils\spaces.bat"
+    call "!isap!" :is_item_all_spaces "!item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "is_blank=%%i"
     )
@@ -125,7 +113,9 @@ rem Use this function to save bridges, indivs, or nested labels
 
 
     set "space_path=.\funcs\labels\sort\utils\spaces.bat"
-    call "!space_path!" :prep_item_with_spaces "!4_obj_type!" "!nest_type!" "!is_blank!" "!orig_item!"
+    set "space_args=!4_obj_type!|!nest_type!|!is_blank!|!orig_item!|"
+    call "!space_path!" :prep_item_with_spaces "!space_args!"
+
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
     )
@@ -156,8 +146,10 @@ rem Use this function to save bridges, indivs, or nested labels
   
 
     rem Saving the first instace of a bridge, indiv or nested label
-    if not exist "!file!" (       
-        call :1st_instance_of_type "!4_obj_type!" "!item!" "!is_blank!" "1" "!file_code!" "!item!" "!spaceless!" "!name!"
+    if not exist "!file!" (
+        set "1st_args=!4_obj_type!\!item!\!is_blank!\1\!file_code!\!spaceless!\!name!\"
+        
+        call :1st_instance_of_type "!1st_args!"
         exit /b
     )
 
@@ -168,8 +160,9 @@ rem Use this function to save bridges, indivs, or nested labels
         exit /b
     )
     
-
-    call :subsequents "!file_code!" "!nest_type!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
+    set "sub_args=!file_code!\!nest_type!\!item!\!4_obj_type!\!is_blank!\!name!\!spaceless!\"
+    rem call :subsequents "!file_code!" "!nest_type!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
+    call :subsequents "!sub_args!"
 
     endlocal
 exit /b
@@ -182,15 +175,40 @@ exit /b
 
 :1st_instance_of_type
     setlocal
-    set "4_obj_type=%~1"
-    set "write_this=%~2"
-    set "is_blank=%~3"
-    set "qty=%~4"
-    set "code=%~5"
-    set "line=%~6"
-    set "rom_item=%~7"
-    set "name=%~8"
-     rem echo FIRST INSTANCE NAME "!name!"
+
+    set "1st_args=%~1"
+
+    set "4_obj_type="
+    set "write_this="
+    set "is_blank="
+    set "qty="
+    set "code="
+    set "rom_item="
+    set "name="
+
+    for /f "tokens=1 delims=\" %%i in ("!1st_args!") do (
+        set "4_obj_type=%%i"
+    )
+    for /f "tokens=2 delims=\" %%i in ("!1st_args!") do (
+        set "write_this=%%i"
+    )
+    for /f "tokens=3 delims=\" %%i in ("!1st_args!") do (
+        set "is_blank=%%i"
+    )
+    for /f "tokens=4 delims=\" %%i in ("!1st_args!") do (
+        set "qty=%%i"
+    )
+    for /f "tokens=5 delims=\" %%i in ("!1st_args!") do (
+        set "code=%%i"
+    )
+    for /f "tokens=6 delims=\" %%i in ("!1st_args!") do (
+        set "rom_item=%%i"
+    )
+    for /f "tokens=7 delims=\" %%i in ("!1st_args!") do (
+        set "name=%%i"
+    )
+   
+
     
     if "!code!" equ "" ( exit /b )
 
@@ -238,7 +256,7 @@ exit /b
     
 
     if "!4_obj_type!" NEQ "NESTED" (
-        call "!positn_path!" :list "!4_obj_type!" "!qty!" "!line!" "!is_blank!"
+        call "!positn_path!" :list "!4_obj_type!" "!qty!" "!write_this!" "!is_blank!"
     )
 
     endlocal
@@ -333,7 +351,41 @@ exit /b
     set "is_blank=%~5"
     set "name=%~6"
     set "orig_item=%~7"
-    
+
+    set "sub_args=%~1"
+
+    set "code="
+    set "nest_type="
+    set "end_marked_item="
+    set "4_obj_type="
+    set "is_blank="
+    set "name="
+    set "orig_item="
+
+
+    for /f "tokens=1 delims=\" %%i in ("!sub_args!") do (
+        set "code=%%i"
+    )
+    for /f "tokens=2 delims=\" %%i in ("!sub_args!") do (
+        set "nest_type=%%i"
+    )
+    for /f "tokens=3 delims=\" %%i in ("!sub_args!") do (
+        set "end_marked_item=%%i"
+    )
+    for /f "tokens=4 delims=\" %%i in ("!sub_args!") do (
+        set "!4_obj_type=%%i"
+    )
+    for /f "tokens=5 delims=\" %%i in ("!sub_args!") do (
+        set "is_blank=%%i"
+    )
+    for /f "tokens=6 delims=\" %%i in ("!sub_args!") do (
+        set "name=%%i"
+    )
+    for /f "tokens=7 delims=\" %%i in ("!sub_args!") do (
+        set "orig_item=%%i"
+    )
+
+
     if "!code!" equ "" ( exit /b )
 
     set "file="
@@ -376,7 +428,7 @@ exit /b
     )
 
     if "!colct_path!" neq "" (
-        rem echo SUB - "!colct_path!\!item!\!name!"
+        echo SUB - "!colct_path!\!orig_item!\!name!"
     )
 
 

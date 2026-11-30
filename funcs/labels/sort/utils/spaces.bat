@@ -70,6 +70,28 @@ exit /b
     rem item from name
     set "item=%~4"
 
+    set "space_args=%~1"
+    set "obj="
+    set "encap="
+    set "is_blank="
+    set "item="
+
+    for /f "tokens=1 delims=|" %%i in ("!space_args!") do (
+        set "obj=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!space_args!") do (
+        set "encap=%%i"
+    )
+    for /f "tokens=3 delims=|" %%i in ("!space_args!") do (
+        set "is_blank=%%i"
+    )
+    for /f "tokens=4 delims=|" %%i in ("!space_args!") do (
+        set "item=%%i"
+    )
+
+
+
+
     set "use=!space_saver!!item!"
 
     if "!obj!" EQU "NESTED" (
