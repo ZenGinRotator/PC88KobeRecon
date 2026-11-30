@@ -17,7 +17,7 @@ goto :eof
     set "item="
     set "4_obj_type="
     set "name="
-    set "spaceless="
+    set "no_init_space="
 
     set "uncl_args=%~1"
     for /f "tokens=1 delims=|" %%i in ("!uncl_args!") do (
@@ -30,7 +30,7 @@ goto :eof
         set "name=%%i"
     )
     for /f "tokens=4 delims=|" %%i in ("!uncl_args!") do (
-        set "spaceless=%%i"
+        set "no_init_space=%%i"
     )
    
 
@@ -67,7 +67,7 @@ goto :eof
     rem     group is placed on its own line in txt file.
     rem echo -----------------
     
-    call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
+    call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!no_init_space!"
 
     rem This function places each nested label belonging to
     rem     the same group, on its own line.
@@ -79,7 +79,7 @@ goto :eof
     rem g2_label3
     if "!code!" equ "LABEL_NESTED" (
         set "code=!code!2"
-        call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!spaceless!"
+        call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!no_init_space!"
     )
 
     

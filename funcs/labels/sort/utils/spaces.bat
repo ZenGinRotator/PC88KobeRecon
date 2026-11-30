@@ -147,22 +147,37 @@ exit /b
         set /a do_it+=1
     )
 
-    set "padded=PAD!item!"
+    set "padded=\!item!"
     set "spc_indicator="
     call ".\funcs\utils.bat" :delim_with_char "1" " " "!padded!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "spc_indicator=%%i"
     )
 
+    call ".\funcs\utils.bat" :delim_with_char "2" " " "!padded!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "t=%%i"
+    )
+
+    if "!spc_indicator!" equ "\" (
+        rem set /a do_it+=1
+        if "!t!" neq " " (
+            set /a do_it+=1
+        )
+    )
 
 
-    set "return_this=F|"
+    
+
+    
+    
+    set "return_this=!item!|"
     if "!do_it!" equ "0" (
           echo !return_this! > return.txt
           exit /b
     )
 
-    rem if "!spc_indicator!" neq "PAD" (
+    rem if "!spc_indicator!" neq "\" (
     rem     echo !return_this! > return.txt
     rem     exit /b
     rem )
@@ -172,6 +187,7 @@ exit /b
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "mod=%%i|"
     )
+    rem echo MOD "!mod!"
 
     
     rem if "!mod!" neq " |" (

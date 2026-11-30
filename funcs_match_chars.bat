@@ -124,6 +124,7 @@ call "funcs_rom_keywords.bat" :rom_n_labels "!t52!"
 rem exit /b
 call "funcs_rom_keywords.bat" :rom_n_labels "!t53!"
 call "funcs_rom_keywords.bat" :rom_n_labels "!t54!"
+exit /b
 
 
 call "funcs_rom_keywords.bat" :rom_n_labels "!t13!"

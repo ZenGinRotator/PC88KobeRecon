@@ -91,18 +91,6 @@ rem use this function for label-indivs, and label-nested
 
 
 
-
-    set "returned="
-    set "remv_path=.\funcs\labels\sort\utils\spaces.bat"
-    call "!remv_path!" :rec_remove_spaces "!code!" "!item!"
-    for /f "tokens=1 delims=|" %%i in (return.txt) do (
-      set "returned=%%i"
-      if "!returned!" neq "F" (
-        set "item=!returned!"
-      )
-        
-    )
-
     set "old=!old!!item!"
     
     rem Need qty for numbered entry liste within positions.txt
@@ -118,7 +106,7 @@ rem use this function for label-indivs, and label-nested
     rem add the file name to its respective directory, as indicated within 
     rem     funcs\labels\sort\collect.bat
     if "!colct_path!" neq "" (
-    rem echo + "!colct_path!\!orig_item!\!name!"
+    echo + "!colct_path!\!orig_item!\!name!"
     )
     endlocal
 exit /b

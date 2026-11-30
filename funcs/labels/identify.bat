@@ -114,29 +114,41 @@ rem echo ID ITEM "!item!"
         )
     )
 
+
+
+
+
     rem echo FROM ITEM "!from_item!"
     rem echo SORT ITEM "!sort_item!"
     rem Rove the spaces from the item
-    set "spaceless="
+    set "no_init_space="
     set "space_path=.\funcs\labels\sort\utils\spaces.bat"
     call "!space_path!" :rec_remove_spaces "!code!" "!from_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
-        set "spaceless=%%i"
-    )
-echo SPACELSES "!spaceless!"
-    if "!spaceless!" equ " " (
-         set "spaceless=!from_item!"
-rem          echo ITEM "!item!"
-    )
-    rem echo FROM "!from_item!"
-    rem echo SPACELESS "!spaceless!"
-    if "!spaceless!" equ " " (
-        rem exit /b
+        set "no_init_space=%%i"
     )
 
+    
+    
+    rem echo NO INIT SPACE "!no_init_space!"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     rem Collecting uncapped labels
     set "uncl_path=.\funcs\labels\sort\unencapped.bat"
-    set "uncl_args=!from_item!|!4_obj_type!|!name!|!spaceless!|"
+    set "uncl_args=!from_item!|!4_obj_type!|!name!|!no_init_space!|"
     call "!uncl_path!" :labels "!uncl_args!"
 
     rem exclude bridge that contains an optional chars
@@ -148,7 +160,7 @@ rem          echo ITEM "!item!"
 
     rem Collecting encapsulated labels
     set "encl_path=.\funcs\labels\sort\encapped.bat"
-    set "encl_args=!sort_item!|!4_obj_type!|!nest_type!|!name!|!spaceless!|"
+    set "encl_args=!sort_item!|!4_obj_type!|!nest_type!|!name!|!no_init_space!|"
     call "!encl_path!" :labels "!encl_args!"
 
     rem reconstruct file name here in realtime

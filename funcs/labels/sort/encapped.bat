@@ -37,7 +37,7 @@ rem Use this function to save bridges, indivs, or nested labels
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
     set "nest_type="
     set "name="
-    set "spaceless="
+    set "no_init_space="
     
     for /f "tokens=1 delims=|" %%i in ("!encl_args!") do (
         set "item=%%i"
@@ -54,7 +54,7 @@ rem Use this function to save bridges, indivs, or nested labels
     )
     
     for /f "tokens=5 delims=|" %%i in ("!encl_args!") do (
-        set "spaceless=%%i"
+        set "no_init_space=%%i"
     )
     
    
@@ -120,6 +120,7 @@ rem Use this function to save bridges, indivs, or nested labels
         set "item=%%i"
     )
     set "item=!item!!end_mark!"
+    set "orig_item=!item!"
 
     rem echo prepped ITEM "!item!"
     
@@ -147,7 +148,7 @@ rem Use this function to save bridges, indivs, or nested labels
 
     rem Saving the first instace of a bridge, indiv or nested label
     if not exist "!file!" (
-        set "1st_args=!4_obj_type!\!item!\!is_blank!\1\!file_code!\!spaceless!\!name!\"
+        set "1st_args=!4_obj_type!\!item!\!is_blank!\1\!file_code!\!no_init_space!\!name!\"
         
         call :1st_instance_of_type "!1st_args!"
         exit /b
@@ -160,7 +161,7 @@ rem Use this function to save bridges, indivs, or nested labels
         exit /b
     )
     
-    set "sub_args=!file_code!\!nest_type!\!item!\!4_obj_type!\!is_blank!\!name!\!spaceless!\"
+    set "sub_args=!file_code!\!nest_type!\!item!\!4_obj_type!\!is_blank!\!name!\!no_init_space!\"
     rem call :subsequents "!file_code!" "!nest_type!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
     call :subsequents "!sub_args!"
 
