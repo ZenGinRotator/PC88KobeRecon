@@ -1271,13 +1271,13 @@ exit /b
 
 
     call ".\funcs\utils.bat" :delim_with_char "1" "!delim_char!" "!phrase!"
-    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+    for /f "tokens=2 delims=|" %%i in (%delimtxt%) do (
         set "token2=%%i"
     )
 
 
     call ".\funcs\utils.bat" :delim_with_char "1" "!delim_char!" "!phrase!"
-    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+    for /f "tokens=3 delims=|" %%i in (%delimtxt%) do (
         set "token3=%%i"
     )
 

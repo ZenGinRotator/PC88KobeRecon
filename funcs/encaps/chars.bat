@@ -65,7 +65,10 @@ goto :eof
         exit /b
     )
 
-    call "funcs\labels\sort\encapped.bat" :labels "!rom!" "ROM" "RM" "!name!"
+
+    set "uncl_path=.\funcs\labels\sort\unencapped.bat"
+    set "uncl_args=!rom!|ROM|RM|!name!||"
+    call "!uncl_path!" :labels "!uncl_args!"
 
 
     endlocal

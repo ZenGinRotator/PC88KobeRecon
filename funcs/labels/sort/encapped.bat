@@ -1,5 +1,5 @@
 setlocal EnableDelayedExpansion
-set "space_saver=#"
+
 set "end_mark=|"
 set "positn_path=.\funcs\labels\sort\utils\positions.bat"
 set brk=^
@@ -27,16 +27,48 @@ rem Use this function to save bridges, indivs, or nested labels
 
     
     rem partially or fully encapsulated label, OR BRIDGE
-    set "item=%~1"
-rem echo ITEM --- "!item!"
+    rem set "item=%~1"
+
     rem 4_obj_type= BRIDGE, INDIV, ROM, or NESTED
-    set "4_obj_type=%~2"
+    rem  set "4_obj_type=%~2"
     
 
     rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
-    set "nest_type=%~3"
-    set "name=%~4"
-    set "spaceless=%~5"
+    rem  set "nest_type=%~3"
+    rem  set "name=%~4"
+    rem  set "spaceless=%~5"
+
+   rem ---------------------------------------------------
+    set "encl_args=%~1"
+    
+    rem partially or fully encapsulated label, OR BRIDGE
+    rem set "item="
+    
+    rem 4_obj_type= BRIDGE, INDIV, ROM, or NESTED
+    rem set "4_obj_type="
+
+    rem open-started OPN_STRTD, open-ended OPN_ENDD, closed, BRDG?
+    rem set "nest_type="
+    rem set "name="
+    rem set "spaceless="
+    echo ARGS "!encl_args!"
+    for /f "tokens=1 delims=|" %%i in ("!encl_args!") do (
+        set "item=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!encl_args!") do (
+        set "4_obj_type=%%i"
+    )
+    for /f "tokens=3 delims=|" %%i in ("!encl_args!") do (
+        set "nest_type=%%i"
+    )
+    
+    for /f "tokens=4 delims=|" %%i in ("!encl_args!") do (
+        set "name=%%i"
+    )
+    
+    for /f "tokens=5 delims=|" %%i in ("!encl_args!") do (
+        set "spaceless=%%i"
+    )
     
    
     set "orig_item=!item!"
@@ -92,8 +124,8 @@ rem echo ITEM --- "!item!"
 
 
 
-
-    call ".\funcs\labels\sort\utils\spaces.bat" :prep_item_with_spaces "!4_obj_type!" "!nest_type!" "!is_blank!" "!orig_item!"
+    set "space_path=.\funcs\labels\sort\utils\spaces.bat"
+    call "!space_path!" :prep_item_with_spaces "!4_obj_type!" "!nest_type!" "!is_blank!" "!orig_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
     )

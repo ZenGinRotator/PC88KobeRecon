@@ -118,7 +118,8 @@ rem echo ID ITEM "!item!"
     rem echo SORT ITEM "!sort_item!"
     rem Rove the spaces from the item
     set "spaceless="
-    call ".\funcs\labels\sort\utils\spaces.bat" :rec_remove_spaces "!code!" "!from_item!"
+    set "space_path=.\funcs\labels\sort\utils\spaces.bat"
+    call "!space_path!" :rec_remove_spaces "!code!" "!from_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "spaceless=%%i"
     )
@@ -134,7 +135,9 @@ rem          echo ITEM "!item!"
     )
 
     rem Collecting uncapped labels
-    call ".\funcs\labels\sort\unencapped.bat" :labels "!from_item!" "!4_obj_type!" "!name!" "!spaceless!"
+    set "uncl_path=.\funcs\labels\sort\unencapped.bat"
+    set "uncl_args=!from_item!|!4_obj_type!|!name!|!spaceless!|"
+    call "!uncl_path!" :labels "!uncl_args!"
 
     rem exclude bridge that contains an optional chars
     rem Within 2nd or 3rd call of this recursive function,
@@ -144,10 +147,13 @@ rem          echo ITEM "!item!"
     
 
     rem Collecting encapsulated labels
-    call ".\funcs\labels\sort\encapped.bat" :labels "!sort_item!" "!4_obj_type!" "!nest_type!" "!name!" "!spaceless!"
+    set "encl_path=.\funcs\labels\sort\encapped.bat"
+    set "encl_args=!sort_item!|!4_obj_type!|!nest_type!|!name!|!spaceless!|"
+    call "!encl_path!" :labels "!encl_args!"
 
     rem reconstruct file name here in realtime
-    call ".\funcs\verify\realtime.bat" :reconstruct "!sort_item!"
+    set "real_path=.\funcs\verify\realtime.bat"
+    call "!real_path!" :reconstruct "!sort_item!"
 
     
 

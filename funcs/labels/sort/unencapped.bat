@@ -14,12 +14,24 @@ goto :eof
 :labels
     setlocal
 
-    set "item=%~1"
-    set "4_obj_type=%~2"
+    set "item="
+    set "4_obj_type="
+    set "name="
+    set "spaceless="
 
-
-    set "name=%~3"
-    set "spaceless=%~4"
+    set "uncl_args=%~1"
+    for /f "tokens=1 delims=|" %%i in ("!uncl_args!") do (
+        set "item=%%i"
+    )
+    for /f "tokens=2 delims=|" %%i in ("!uncl_args!") do (
+        set "4_obj_type=%%i"
+    )
+    for /f "tokens=3 delims=|" %%i in ("!uncl_args!") do (
+        set "name=%%i"
+    )
+    for /f "tokens=4 delims=|" %%i in ("!uncl_args!") do (
+        set "spaceless=%%i"
+    )
    
 
 

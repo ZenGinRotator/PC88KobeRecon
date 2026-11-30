@@ -1,4 +1,5 @@
 setlocal EnableDelayedExpansion
+set "space_saver=#"
 set delimtxt=delimited.txt
 
 set "end_mark=|"
@@ -124,11 +125,25 @@ exit /b
         set /a do_it+=1
     )
 
+    set "padded=PAD!item!"
+    set "spc_indicator="
+    call ".\funcs\utils.bat" :delim_with_char "1" " " "!padded!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "spc_indicator=%%i"
+    )
+
+
+
     set "return_this=F|"
     if "!do_it!" equ "0" (
-         echo !return_this! > return.txt
-         exit /b
+          echo !return_this! > return.txt
+          exit /b
     )
+
+    rem if "!spc_indicator!" neq "PAD" (
+    rem     echo !return_this! > return.txt
+    rem     exit /b
+    rem )
 
     set "mod="
     call :rec_blank "1" "!item!" ""
@@ -143,6 +158,9 @@ exit /b
 
     endlocal
 exit /b
+
+
+
 
 :rec_blank
     setlocal

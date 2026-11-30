@@ -1,4 +1,6 @@
 setlocal EnableDelayedExpansion
+
+set "end_mark=|"
 set brk=^
 
 
