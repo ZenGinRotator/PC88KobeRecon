@@ -12,11 +12,32 @@ rem use this function for reconstruction-related funcs
 rem use this function for label-indivs, and label-nested
 :gets_item
     setlocal
-    set "item=%~1"
-    set "4_obj_type=%~2"
-    set "code=%~3"
-    set "name=%~4"
-    set "orig_item=%~5"
+   
+    set "gets_args=%~1"
+
+    set "item="
+    set "4_obj_type="
+    set "code="
+    set "name="
+    set "orig_item="
+
+    for /f "tokens=1 delims=\" %%i in ("!gets_args!") do (
+        set "item=%%i"
+    )
+    for /f "tokens=2 delims=\" %%i in ("!gets_args!") do (
+        set "4_obj_type=%%i"
+    )
+    for /f "tokens=3 delims=\" %%i in ("!gets_args!") do (
+        set "code=%%i"
+    )
+    for /f "tokens=4 delims=\" %%i in ("!gets_args!") do (
+        set "name=%%i"
+    )
+    for /f "tokens=5 delims=\" %%i in ("!gets_args!") do (
+        set "orig_item=%%i"
+    )
+
+
 
     set "colct_path="
     set "file="
@@ -102,12 +123,11 @@ rem use this function for label-indivs, and label-nested
     echo !qty! > return.txt
 
 
-
     rem add the file name to its respective directory, as indicated within 
     rem     funcs\labels\sort\collect.bat
     if "!colct_path!" neq "" (
     echo + "!colct_path!\!orig_item!\!name!"
-    echo QTY "!qty!"
+    echo QTY "!qty!" "!orig_item!"
     )
     endlocal
 exit /b

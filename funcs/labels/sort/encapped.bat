@@ -419,7 +419,9 @@ exit /b
     set /a qty=0
     
     set "gets_path=.\funcs\labels\sort\utils\file.bat"
-    call "!gets_path!" :gets_item "!end_marked_item!" "!nest_type!" "!code!" "!name!" "!orig_item!"
+    set "gets_args=!end_marked_item!\!nest_type!\!code!\!name!\!orig_item!"
+
+    call "!gets_path!" :gets_item "!gets_args!"
     for /f "tokens=*" %%i in (return.txt) do (
         set /a qty=%%i
     )
@@ -430,6 +432,7 @@ exit /b
 
     if "!colct_path!" neq "" (
          echo SUB - "!colct_path!\!orig_item!\!name!"
+         echo QTY - "!qty!"
     )
 
 

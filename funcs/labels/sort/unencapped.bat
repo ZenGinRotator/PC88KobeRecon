@@ -66,8 +66,12 @@ goto :eof
     rem     labels belonging to the same group, and each
     rem     group is placed on its own line in txt file.
     rem echo -----------------
+    set "gets_args=!item!\!4_obj_type!\!code!\!name!\!no_init_space!"
+    rem echo UNCAPPED ARGS "!gets_args!"
     
-    call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!no_init_space!"
+    
+
+    call "!gets_path!" :gets_item "!gets_args!"
 
     rem This function places each nested label belonging to
     rem     the same group, on its own line.
@@ -79,7 +83,8 @@ goto :eof
     rem g2_label3
     if "!code!" equ "LABEL_NESTED" (
         set "code=!code!2"
-        call "!gets_path!" :gets_item "!item!" "!4_obj_type!" "!code!" "!name!" "!no_init_space!"
+        set "gets_args=!no_init_space!\!4_obj_type!\!code!\!name!\!no_init_space!"
+        call "!gets_path!" :gets_item "!gets_args!"
     )
 
     
