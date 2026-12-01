@@ -131,6 +131,12 @@ rem echo ID ITEM "!item!"
     
     
     rem echo NO INIT SPACE "!no_init_space!"
+
+    call ".\funcs\labels\sort\utils\spaces.bat" :final_space "1" "!no_init_space!\" ""
+    for /f "tokens=1 delims=|" %%i in (return.txt) do (
+        rem echo GATHERED "%%i"
+        set "no_init_space=%%i"
+    )
     
     
     

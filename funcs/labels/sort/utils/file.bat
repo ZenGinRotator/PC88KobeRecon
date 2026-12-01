@@ -107,6 +107,7 @@ rem use this function for label-indivs, and label-nested
     rem     funcs\labels\sort\collect.bat
     if "!colct_path!" neq "" (
     echo + "!colct_path!\!orig_item!\!name!"
+    echo QTY "!qty!"
     )
     endlocal
 exit /b

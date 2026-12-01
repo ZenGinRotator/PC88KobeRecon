@@ -429,7 +429,7 @@ exit /b
     )
 
     if "!colct_path!" neq "" (
-        echo SUB - "!colct_path!\!orig_item!\!name!"
+         echo SUB - "!colct_path!\!orig_item!\!name!"
     )
 
 

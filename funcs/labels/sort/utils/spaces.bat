@@ -160,7 +160,6 @@ exit /b
     )
 
     if "!spc_indicator!" equ "\" (
-        rem set /a do_it+=1
         if "!t!" neq " " (
             set /a do_it+=1
         )
@@ -233,3 +232,55 @@ exit /b
     endlocal
 exit /b
 
+
+:final_space
+    setlocal
+    set "token=%~1"
+    rem set "char=%~2"
+    set "phrase=%~2"
+    set "gathered=%~3"
+    set "item="
+
+    call ".\funcs\utils.bat" :delim_with_char "!token!" " " "!phrase!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "item=%%i"
+    )
+    rem echo ITEM "!item!"
+
+    if "!item!" equ " " (
+        set "gathered=!gathered!|"
+        echo !gathered! > return.txt
+        exit /b
+    )
+
+    set "orig_gathered=!gathered!"
+
+    if "!gathered!" equ "" (
+        set "gathered=!item!"
+    ) else (
+        if "!item!" neq "\" (
+            set "gathered=!gathered! !item!"
+        )
+    )
+    
+    set "t="
+    call ".\funcs\utils.bat" :delim_with_char "1" "\" "!gathered!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "t=%%i"
+    )
+
+    rem echo T "!t!"
+
+    if "!t!" neq " " (
+        set "gathered=!t!"
+    )
+
+    if "!gathered!" equ "\" (
+        set "gathered="
+    )
+ 
+
+    set /a !token+=1
+    call :final_space "!token!" "!phrase!" "!gathered!"
+    endlocal
+exit /b
