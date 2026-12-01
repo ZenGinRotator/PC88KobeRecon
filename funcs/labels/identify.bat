@@ -122,24 +122,32 @@ rem echo ID ITEM "!item!"
     rem echo SORT ITEM "!sort_item!"
     rem Rove the spaces from the item
     set "no_init_space="
-    set "space_path=.\funcs\labels\sort\utils\spaces.bat"
-    call "!space_path!" :rec_remove_spaces "!code!" "!from_item!"
+    set "space_path=.\funcs\labels\sort\utils\spaces\remove.bat"
+    call "!space_path!" :init_n_end "!from_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
-        set "no_init_space=%%i"
+        rem set "no_init_space=%%i"
     )
 
     
     
     rem echo NO INIT SPACE "!no_init_space!"
 
-    call ".\funcs\labels\sort\utils\spaces.bat" :final_space "1" "!no_init_space!\" ""
+    rem call ".\funcs\labels\sort\utils\spaces.bat" :final_space "1" "!no_init_space!\" ""
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         rem echo GATHERED "%%i"
         set "no_init_space=%%i"
     )
+
+    echo item "!from_item!"
+    echo no_i "!no_init_space!"
     
     
-    
+    rem DO A TEST ON NO-INIT-SPACE
+    REM MAEK SURE THERE IS NO INIT SPACE
+
+
+
+    REM MAKE SURE THERE IS NO TERMINATING SPACE
     
     
     

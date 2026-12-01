@@ -64,8 +64,8 @@ rem Use this function to save bridges, indivs, or nested labels
     
 
     SET "is_blank="
-    set "isap=.\funcs\labels\sort\utils\spaces.bat"
-    call "!isap!" :is_item_all_spaces "!item!"
+    set "isap=.\funcs\labels\sort\utils\spaces\bridge.bat"
+    call "!isap!" :is_space "!item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "is_blank=%%i"
     )
@@ -112,9 +112,9 @@ rem Use this function to save bridges, indivs, or nested labels
 
 
 
-    set "space_path=.\funcs\labels\sort\utils\spaces.bat"
+    set "space_path=.\funcs\labels\sort\utils\spaces\save.bat"
     set "space_args=!4_obj_type!|!nest_type!|!is_blank!|!orig_item!|"
-    call "!space_path!" :prep_item_with_spaces "!space_args!"
+    call "!space_path!" :retain "!space_args!"
 
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "item=%%i"
@@ -431,8 +431,8 @@ exit /b
     )
 
     if "!colct_path!" neq "" (
-         echo SUB - "!colct_path!\!orig_item!\!name!"
-         echo QTY - "!qty!"
+         rem echo SUB - "!colct_path!\!orig_item!\!name!"
+         rem echo QTY - "!qty!"
     )
 
 
