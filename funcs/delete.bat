@@ -116,3 +116,41 @@ rem ERRORS\RECONSTRUCT\REALTIME
 
     endlocal
 exit /b
+
+
+:dirs
+    setlocal
+
+    set "labl=LABELS"
+    set "indv=INDIVS"
+    set "nest=NESTED"
+    set "brdg=BRIDGES"
+    set "one=!labl!\!brdg!"
+    set "two=!labl!\!indv!"
+    set "three=!labl!\!nest!"
+    endlocal
+exit /b
+
+:is_empty
+    setlocal
+    set "dir=%~1"
+    endlocal
+exit /b
+
+:count
+    setlocal
+    set "dir=%~1"
+    
+    for %%i in ("!dir!\*") do (
+        
+    )
+    set /a qty=0
+
+
+    endlocal
+exit /b
+
+:emptify
+    setlocal
+    endlocal
+exit /b

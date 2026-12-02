@@ -251,7 +251,7 @@ exit /b
 
     echo !write_this! > !file!
     if "!colct_path!" neq "" (
-    Echo - "!colct_path!\!rom_item!\!name!"
+    Echo encapped.bat - "!colct_path!\!rom_item!\!name!"
     )
 
     
@@ -390,7 +390,7 @@ exit /b
     if "!code!" equ "" ( exit /b )
 
     set "file="
-    set "colct_path="
+   
     if "!code!" equ "BRIDG" (
         set file=bridges.txt
         set "colct_path=LABELS\BRIDGES"
@@ -430,10 +430,7 @@ exit /b
         call "!positn_path!" :list "!4_obj_type!" "!qty!" "!end_marked_item!" "!is_blank!"
     )
 
-    if "!colct_path!" neq "" (
-         rem echo SUB - "!colct_path!\!orig_item!\!name!"
-         rem echo QTY - "!qty!"
-    )
+
 
 
     endlocal

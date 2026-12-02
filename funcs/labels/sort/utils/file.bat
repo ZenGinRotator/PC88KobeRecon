@@ -125,9 +125,10 @@ rem use this function for label-indivs, and label-nested
 
     rem add the file name to its respective directory, as indicated within 
     rem     funcs\labels\sort\collect.bat
+    REM Use this for paths
     if "!colct_path!" neq "" (
-        rem echo + "!colct_path!\!orig_item!\!name!"
-        rem echo QTY "!qty!" "!orig_item!"
+        echo file.bat - "!colct_path!\!orig_item!\!name!"
+        rem ECHO 3 QTY "!qty!" "!orig_item!"
     )
     endlocal
 exit /b

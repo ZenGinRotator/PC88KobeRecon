@@ -153,8 +153,8 @@ rem echo ID ITEM "!item!"
     if "!has_space!" neq "T" (
     rem from_item might be a single-spaced bridge or a multi-spaced bridge
     rem Need to exclude these
-    echo item "!from_item!"
-    echo no_i "!no_init_space!"
+    rem echo item "!from_item!"
+    rem echo no_i "!no_init_space!"
     
 
 

@@ -75,13 +75,7 @@ exit /b
     set "name=%~1"
     call ".\funcs\delete.bat" :del_txts
     call :start_kywds "!name!"
-    call :print_txt "R"
-    call :print_txt "B"
-    call :print_txt "I"
-    call :print_txt "LI"
-    call :print_txt "N"
-    call :print_txt "LN"
-    call :print_txt "LN2"
+    call :print_all_txts
     
 
 
@@ -113,6 +107,21 @@ exit /b
 
 
     call ".\funcs\delete.bat" :del_txts
+    endlocal
+exit /b
+
+:print_all_txts
+    setlocal
+
+    call :print_txt "R"
+    call :print_txt "B"
+    call :print_txt "I"
+    call :print_txt "LI"
+    call :print_txt "N"
+    call :print_txt "LN"
+    call :print_txt "LN2"
+    call :print_txt "P"
+
     endlocal
 exit /b
 
@@ -763,6 +772,11 @@ rem ----------------------------------------
     if "!type!" equ "LN2" (
         set file=label_nested2.txt
         set "title=L_NESTED2"
+    )
+
+    if "!type!" equ "P" (
+        set file=positions.txt
+        set "title=POSTN"
     )
 
     call :list_heading "!title!"
