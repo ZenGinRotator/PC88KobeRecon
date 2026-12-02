@@ -50,12 +50,20 @@ exit /b
     )
 
     echo TOK QTY "!tok_qty!"
-    
+
+
+
     
     echo NEED A FUNCTION TO DELETE CONTENTS OF "LABELS\INDIVS", "LABELS\BRIDGES", "LABELS\NESTED", AND THESE DIRECTORIES
     echo NEED A FUNCTION TO CREATE THESE DIRECTORIES
     call :loop "!tok_qty!" "!src!"
     echo NEED A FUNCTION TO DELETE CONTENTS OF "LABELS\INDIVS", "LABELS\BRIDGES", "LABELS\NESTED", AND THESE DIRECTORIES
+    pause
+    set "del_path=.\funcs\delete.bat"
+    call "!del_path!" :del_all_dir
+
+    
+
     endlocal
 exit /b
 

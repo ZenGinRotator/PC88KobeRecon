@@ -59,9 +59,7 @@ goto :eof
     if exist positions.txt ( del positions.txt )
     if exist spaces.txt ( del spaces.txt )
     if exist return.txt ( del return.txt )
-    if exist rom.txt ( 
-        del rom.txt 
-        echo rom.txt deleted )
+    if exist rom.txt ( del rom.txt )
     rem if exist "ERRORS\" (
     rem     call :del_errors "ERRORS" "CHARS" "FIRST"
     rem     call :del_errors "ERRORS" "CHARS" "LAST"
@@ -139,16 +137,35 @@ exit /b
     endlocal
 exit /b
 
-:count
+:del_all_dir
+    setlocal
+
+    call :del_dir "LABELS\INDIVS"
+    call :del_dir "LABELS\NESTED"
+    call :del_dir "LABELS\BRIDGES"
+    call :del_dir "LABELS\ROMS"
+    RD "LABELS"
+
+
+    endlocal
+exit /b
+
+
+:del_dir
     setlocal
     set "dir=%~1"
     
-    for %%i in ("!dir!\*") do (
-        
+    rem Need /d because labels are included as directories
+    set "root="
+    for /d %%i in ("!dir!\*") do (
+        set "subdir=%%i"
+        for %%j in ("!subdir!\*") do (
+            echo j "%%j"
+            del "%%j"
+        )
+        rd "!subdir!"
     )
-    set /a qty=0
-
-
+    rd "!dir!"
     endlocal
 exit /b
 

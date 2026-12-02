@@ -75,12 +75,7 @@ rem Use this function to save bridges, indivs, or nested labels
     rem I might have an existing function that can be used to identify bridges matching these characteristics.
     set file=bridges.txt
     set "file_code=BRIDG"
-echo 4 object type "!4_obj_type!" 
 
-
-
-
-if exist rom.txt ( echo rom.txt exists )
 
    
     
