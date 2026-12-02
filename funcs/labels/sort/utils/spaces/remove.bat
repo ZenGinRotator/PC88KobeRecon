@@ -53,7 +53,7 @@ goto :eof
 
 
     set "mod="
-    call :rec_blank "1" "!item!" ""
+    call :no_init "1" "!item!" ""
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "mod=%%i|"
     )
@@ -69,7 +69,7 @@ exit /b
 
 
 
-:rec_blank
+:no_init
     setlocal
     set "token=%~1"
     set "phrase=%~2"
@@ -94,12 +94,12 @@ exit /b
         set "saved=!item!"
     ) else (
         if "!item!" neq " " (
-        set "saved=!saved! !item!"
+            set "saved=!saved! !item!"
         )
     )
     
     set /a token+=1
-    call :rec_blank "!token!" "!phrase!" "!saved!"
+    call :no_init "!token!" "!phrase!" "!saved!"
 
     endlocal
 exit /b

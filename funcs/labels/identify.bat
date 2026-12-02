@@ -138,18 +138,41 @@ rem echo ID ITEM "!item!"
         set "no_init_space=%%i"
     )
 
+
+
+
+    set "brdg_path=.\funcs\labels\sort\utils\spaces\bridge.bat"
+    call "!brdg_path!" :is_space "!from_item!"
+    set "has_space="
+    for /f "tokens=1 delims=|" %%i in (return.txt) do (
+        set "has_space=%%i"
+    )
+
+    
+
+    if "!has_space!" neq "T" (
+    rem from_item might be a single-spaced bridge or a multi-spaced bridge
+    rem Need to exclude these
     echo item "!from_item!"
     echo no_i "!no_init_space!"
     
+
+
+
+
     
     rem DO A TEST ON NO-INIT-SPACE
-    REM MAEK SURE THERE IS NO INIT SPACE
+    REM MAEK SURE THERE IS NO INIT SPACE, \text1 text2 vs. \ text1 text2
+    rem Test for flushness on 1st word
 
 
 
-    REM MAKE SURE THERE IS NO TERMINATING SPACE
+    REM MAKE SURE THERE IS NO TERMINATING SPACE, text text2\ vs. text1 text2\
+    rem Test for flushness on last word
+    set "eval_path=.\funcs\labels\sort\utils\spaces\eval.bat"
+    call "!eval_path!" :eval_ "!no_init_space!"
     
-    
+    )
     
     
     
