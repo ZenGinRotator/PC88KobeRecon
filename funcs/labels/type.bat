@@ -203,6 +203,9 @@ exit /b
 
 
     set "4_obj_type=BRIDGE"
+    if not exist rom.txt (
+        set "4_obj_type=ROM"
+    )
     set "bridge=BRDG"
     set "nest_type=!bridge!"
     if exist is_nested.txt (
@@ -222,6 +225,10 @@ exit /b
     setlocal
 
     set "4_obj_type=BRIDGE"
+    if not exist rom.txt (
+        set "4_obj_type=ROM"
+    )
+
     set "bridge=BRDG"
     set "nest_type=!bridge!"
 

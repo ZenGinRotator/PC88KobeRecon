@@ -59,7 +59,9 @@ goto :eof
     if exist positions.txt ( del positions.txt )
     if exist spaces.txt ( del spaces.txt )
     if exist return.txt ( del return.txt )
-    if exist rom.txt ( del rom.txt )
+    if exist rom.txt ( 
+        del rom.txt 
+        echo rom.txt deleted )
     rem if exist "ERRORS\" (
     rem     call :del_errors "ERRORS" "CHARS" "FIRST"
     rem     call :del_errors "ERRORS" "CHARS" "LAST"

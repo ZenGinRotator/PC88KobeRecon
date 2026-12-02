@@ -59,6 +59,7 @@ exit /b
     endlocal
 exit /b
 
+
 :loop
     setlocal
     set "token=%~1"
