@@ -218,7 +218,8 @@ set "src8=SAMPLES_SELECTED\DIFF_2_ENCAP_SAME_LETTER"
 set "src9=SAMPLES_SELECTED\1_ENCAP_1_DIFF_LETTER_BRIDGE"
 SET "src10=SAMPLE_SELECTED\DIFF_LENGTH_NESTED"
 SET "src11=SAMPLES_SELECTED\3_ENCAP"
-call "funcs_match_chars.bat" :do_match "!src11!"
+SET "src12=SAMPLES_SELECTED\3_ENCAP - Copy"
+call "funcs_match_chars.bat" :do_match "!src12!"
 rem call "funcs_last_sample_data.bat" :make_samples
 rem ECHO HI 
 rem call ".\funcs\utils.bat" :print

@@ -58,9 +58,9 @@ exit /b
     echo NEED A FUNCTION TO CREATE THESE DIRECTORIES
     call :loop "!tok_qty!" "!src!"
     echo NEED A FUNCTION TO DELETE CONTENTS OF "LABELS\INDIVS", "LABELS\BRIDGES", "LABELS\NESTED", AND THESE DIRECTORIES
-    pause
-    set "del_path=.\funcs\delete.bat"
-    call "!del_path!" :del_all_dir
+    rem pause
+    rem set "del_path=.\funcs\delete.bat"
+    rem call "!del_path!" :del_all_dir
 
     
 
@@ -125,6 +125,33 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
 
 
 
+
+     
+  
+    for %%i in ("!src!\*") DO (
+        rem for %%i in ("SAMPLE\INDIV\STAGE_1\SUBSET\*") DO (
+            rem for %%i in ("SAMPLE_FILE_NAMES\*") DO (
+        set "path=%%i"
+        set /a qty+=1
+        echo QTY "!qty!"
+        for /f "tokens=%~1 delims=\" %%j in ("!path!") do (
+            set "file=%%j"
+            
+
+            call "funcs_rom_keywords.bat" :rom_n_labels "!file!"
+            rem del "!src!\!file!"
+            rem echo -
+            rem echo SOURCE "!src!"
+            rem echo PATH "!path!\!file!"
+            rem pause
+        )
+    )
+    set "del_path=.\funcs\delete.bat"
+    call "!del_path!" :del_all_dir
+
+    exit /b
+
+    
      call "funcs_rom_keywords" :rom_n_labels ""
     
     rem exit /b
@@ -166,33 +193,6 @@ EXIT /B
      exit /b
 
 
-
-     
-  
-    for %%i in ("!src!\*") DO (
-        rem for %%i in ("SAMPLE\INDIV\STAGE_1\SUBSET\*") DO (
-            rem for %%i in ("SAMPLE_FILE_NAMES\*") DO (
-        set "path=%%i"
-        set /a qty+=1
-        echo QTY "!qty!"
-        for /f "tokens=%~1 delims=\" %%j in ("!path!") do (
-            set "file=%%j"
-            rem call ".\funcs\encaps\last.bat" :find_last_char "!file!" "\"
-            rem for /f "tokens=1 delims=|" %%i in (last_char.txt) do (
-            rem  echo returned last_char "%%i"
-            rem  )
-            rem call "funcs_first_char.bat" :funcs\encaps\first "!file!" "\"
-            rem  for /f "tokens=1 delims=|" %%i in (first_char.txt) do (
-                rem echo returned first_char "%%i"
-            rem  )
-            
-            
-          
-
-            call "funcs_rom_keywords.bat" :rom_n_labels "!file!"
-pause
-        )
-    )
    
     endlocal
 exit /b

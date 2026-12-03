@@ -140,6 +140,7 @@ exit /b
 :del_all_dir
     setlocal
 
+
     call :del_dir "LABELS\INDIVS"
     call :del_dir "LABELS\NESTED"
     call :del_dir "LABELS\BRIDGES"
@@ -160,7 +161,7 @@ exit /b
     for /d %%i in ("!dir!\*") do (
         set "subdir=%%i"
         for %%j in ("!subdir!\*") do (
-            echo j "%%j"
+            rem echo j "%%j"
             del "%%j"
         )
         rd "!subdir!"
@@ -169,7 +170,11 @@ exit /b
     endlocal
 exit /b
 
-:emptify
+:dir_to_file
     setlocal
+
+    set "s="
+
+
     endlocal
 exit /b

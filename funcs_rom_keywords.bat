@@ -75,7 +75,7 @@ exit /b
     set "name=%~1"
     call ".\funcs\delete.bat" :del_txts
     call :start_kywds "!name!"
-    call :print_all_txts
+    rem call :print_all_txts
     
 
 
