@@ -40,7 +40,7 @@ goto :eof
     rem )
 
 
-    echo -----
+    rem echo -----
     rem ECHO do IT "!do_it!"
 
     

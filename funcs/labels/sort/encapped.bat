@@ -27,6 +27,8 @@ rem Use this function to save bridges, indivs, or nested labels
 
     
     set "encl_args=%~1"
+    set "src=%~2"
+    rem echo ENC SRC "!src!"
     
     rem partially or fully encapsulated label, OR BRIDGE
     set "item="
@@ -151,7 +153,7 @@ rem Use this function to save bridges, indivs, or nested labels
     if not exist "!file!" (
         set "1st_args=!4_obj_type!\!item!\!is_blank!\1\!file_code!\!no_init_space!\!name!\"
         
-        call :1st_instance_of_type "!1st_args!"
+        call :1st_instance_of_type "!1st_args!" "!src!"
         exit /b
     )
 
@@ -164,7 +166,7 @@ rem Use this function to save bridges, indivs, or nested labels
     
     set "sub_args=!file_code!\!nest_type!\!item!\!4_obj_type!\!is_blank!\!name!\!no_init_space!\"
     rem call :subsequents "!file_code!" "!nest_type!" "!item!" "!4_obj_type!" "!is_blank!" "!name!" "!spaceless!"
-    call :subsequents "!sub_args!"
+    call :subsequents "!sub_args!" "!src!"
 
     endlocal
 exit /b
@@ -179,6 +181,7 @@ exit /b
     setlocal
 
     set "1st_args=%~1"
+    set "src=%~2"
 
     set "4_obj_type="
     set "write_this="
@@ -255,7 +258,7 @@ exit /b
         rem Echo encapped.bat - "!colct_path!\!rom_item!\!name!"
 
         set "get_path=.\funcs\labels\sort\collect.bat"
-        call "!get_path!" :get "!colct_path!\!rom_item!\" "!name!"
+        call "!get_path!" :get "!colct_path!\!rom_item!\" "!name!" "!src!"
     )
 
     
@@ -358,6 +361,7 @@ exit /b
     set "orig_item=%~7"
 
     set "sub_args=%~1"
+    set "src=%~2"
 
     set "code="
     set "nest_type="
@@ -425,7 +429,7 @@ exit /b
     set "gets_path=.\funcs\labels\sort\utils\file.bat"
     set "gets_args=!end_marked_item!\!nest_type!\!code!\!name!\!orig_item!"
 
-    call "!gets_path!" :gets_item "!gets_args!"
+    call "!gets_path!" :gets_item "!gets_args!" "!src!"
     for /f "tokens=*" %%i in (return.txt) do (
         set /a qty=%%i
     )

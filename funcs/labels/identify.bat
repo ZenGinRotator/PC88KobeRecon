@@ -32,6 +32,10 @@ goto :eof
     rem set "name=%~5"
     
     set "identifs=%~1"
+    set "src=%~2"
+    rem echo ----------------
+    rem echo ID_LABEL , SRC "!src!"
+
     set "left="
     set "right="
     set "item="
@@ -186,7 +190,7 @@ rem echo ID ITEM "!item!"
     rem Collecting uncapped labels
     set "uncl_path=.\funcs\labels\sort\unencapped.bat"
     set "uncl_args=!from_item!|!4_obj_type!|!name!|!no_init_space!|"
-    call "!uncl_path!" :labels "!uncl_args!"
+    call "!uncl_path!" :labels "!uncl_args!" "!src!"
 
     rem exclude bridge that contains an optional chars
     rem Within 2nd or 3rd call of this recursive function,
@@ -198,7 +202,7 @@ rem echo ID ITEM "!item!"
     rem Collecting encapsulated labels
     set "encl_path=.\funcs\labels\sort\encapped.bat"
     set "encl_args=!sort_item!|!4_obj_type!|!nest_type!|!name!|!no_init_space!|"
-    call "!encl_path!" :labels "!encl_args!"
+    call "!encl_path!" :labels "!encl_args!" "!src!"
 
     rem reconstruct file name here in realtime
     set "real_path=.\funcs\verify\realtime.bat"

@@ -20,6 +20,9 @@ goto :eof
     set "no_init_space="
 
     set "uncl_args=%~1"
+    set "src=%~2"
+    rem echo UNI SRC "!src!"
+    
     for /f "tokens=1 delims=|" %%i in ("!uncl_args!") do (
         set "item=%%i"
     )
@@ -32,6 +35,8 @@ goto :eof
     for /f "tokens=4 delims=|" %%i in ("!uncl_args!") do (
         set "no_init_space=%%i"
     )
+
+    
    
 
 
@@ -71,7 +76,7 @@ goto :eof
     
     
 
-    call "!gets_path!" :gets_item "!gets_args!"
+    call "!gets_path!" :gets_item "!gets_args!" "!src!"
 
     rem This function places each nested label belonging to
     rem     the same group, on its own line.
@@ -84,7 +89,7 @@ goto :eof
     if "!code!" equ "LABEL_NESTED" (
         set "code=!code!2"
         set "gets_args=!no_init_space!\!4_obj_type!\!code!\!name!\!no_init_space!"
-        call "!gets_path!" :gets_item "!gets_args!"
+        call "!gets_path!" :gets_item "!gets_args!" "!src!"
     )
 
     

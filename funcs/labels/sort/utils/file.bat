@@ -14,6 +14,9 @@ rem use this function for label-indivs, and label-nested
     setlocal
    
     set "gets_args=%~1"
+    set "src=%~2"
+    
+    rem echo GETS ITEM SRC, "!src!"
 
     set "item="
     set "4_obj_type="
@@ -130,7 +133,7 @@ rem use this function for label-indivs, and label-nested
         rem echo file.bat - "!colct_path!\!orig_item!\!name!"
         
         set "get_path=.\funcs\labels\sort\collect.bat"
-        call "!get_path!" :get "!colct_path!\!orig_item!\" "!name!"
+        call "!get_path!" :get "!colct_path!\!orig_item!\" "!name!" "!src!"
     )
     endlocal
 exit /b

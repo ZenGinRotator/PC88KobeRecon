@@ -73,8 +73,9 @@ exit /b
 :rom_n_labels
     setlocal
     set "name=%~1"
+    set "src=%~2"
     call ".\funcs\delete.bat" :del_txts
-    call :start_kywds "!name!"
+    call :start_kywds "!name!" "!src!"
     rem call :print_all_txts
     
 
@@ -129,6 +130,7 @@ exit /b
     setlocal
    
     set "name=%~1"
+    set "src=%~2"
  
     echo "!brk!"
     echo ----- "!name!" -----
@@ -175,7 +177,7 @@ exit /b
     set "recs=!token!|!primes!|!name!|!o1s!|!o2s!"
 
    
-    call ".\funcs\recurse\on_name.bat" :recurse_on_group2 "!recs!"
+    call ".\funcs\recurse\on_name.bat" :recurse_on_group2 "!recs!" "!src!"
    
     endlocal
 exit /b

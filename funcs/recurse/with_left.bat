@@ -33,18 +33,19 @@ goto :eof
     set "doils2=%~1"
     set "encap_type=%~2"
     set "name=%~3"
+    set "src=%~4"
    
     
 
     
-    set ttoken=
-    set left=
-    set right=
-    set item=
-    set optn1_left=
-    set optn1_right=
-    set optn2_left=
-    set optn2_right=
+    set "ttoken="
+    set "left="
+    set "right="
+    set "item="
+    set "optn1_left="
+    set "optn1_right="
+    set "optn2_left="
+    set "optn2_right="
 
     for /f "tokens=1 delims=|" %%i in ("!doils2!") do (
         set "ttoken=%%i"
@@ -173,7 +174,7 @@ goto :eof
                 set "doils=1|!primes!|!from_item!|!o1s!|!o2s!"
                 
 
-                call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!doils!" "O2" "!name!"
+                call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!doils!" "O2" "!name!" "!src!"
             )
 
         )
@@ -184,7 +185,7 @@ goto :eof
     if "!last_char!" equ "" (
         set "id_path=.\funcs\labels\identify.bat"
         set "identfs=!left!|!right!|!item!|!from_item!|!name!|"
-        call "!id_path!" :id_label "!identfs!"
+        call "!id_path!" :id_label "!identfs!" "!src!"
     ) 
 
     
@@ -207,7 +208,7 @@ goto :eof
     set "o1s=!optn1_left!|!optn1_right!"
     set "o2s=!optn2_left!|!optn2_right!"
     set "doils2=!ttoken!|!primes!|!item!|!o1s!|!o2s!"
-    call :rec_left "!doils2!" "!encap_type!" "!name!"
+    call :rec_left "!doils2!" "!encap_type!" "!name!" "!src!"
 
     endlocal
 exit /b

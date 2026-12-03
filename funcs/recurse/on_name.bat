@@ -27,6 +27,7 @@ goto :eof
 :recurse_on_group2
     setlocal
     set "recs=%~1"
+    set "src=%~2"
 
     set token=
     set left_char=
@@ -139,7 +140,7 @@ goto :eof
         
         set "encap_type=O1"
 
-        call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!dois!" "!encap_type!" "!name!"
+        call ".\funcs\recurse\with_right.bat" :DOIR_BRIDGE "!dois!" "!encap_type!" "!name!" "!src!"
 
     ) 
     rem else (   
@@ -154,7 +155,7 @@ goto :eof
     REM This function can correctly identify bridges, indivs, or nested labels
     rem     when delimiting use left & right primary encapsulators
     set "encap_type=P"
-    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!" "!name!"
+    call ".\funcs\recurse\with_left.bat" :rec_left "!doils!" "!encap_type!" "!name!" "!src!"
     
     set /a ttoken=!token!
     
@@ -169,7 +170,7 @@ goto :eof
     set "recs=!ttoken!|!primes!|!name!|!o1s!|!o2s!"
 
 
-    call :recurse_on_group2 "!recs!"
+    call :recurse_on_group2 "!recs!" "!src!"
 
     endlocal
 exit /b
