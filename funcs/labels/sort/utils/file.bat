@@ -130,10 +130,8 @@ rem use this function for label-indivs, and label-nested
     rem     funcs\labels\sort\collect.bat
     REM Use this for paths
     if "!colct_path!" neq "" (
-        rem echo file.bat - "!colct_path!\!orig_item!\!name!"
-        
         set "get_path=.\funcs\labels\sort\collect.bat"
-        call "!get_path!" :get "!colct_path!\!orig_item!\" "!name!" "!src!"
+        call "!get_path!" :get "!colct_path!\!orig_item!" "!name!" "!src!"
     )
     endlocal
 exit /b

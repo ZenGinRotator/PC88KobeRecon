@@ -23,7 +23,7 @@ goto :eof
 
     if "!item!" equ " " (
         set "token=!token!|"
-        echo !token! > token.txt
+        echo !token! > slash_qty.txt
         exit /b
     )
 
@@ -45,7 +45,7 @@ exit /b
     
     set /a tok_qty=0
     call :slash_qty "1" "!src!"
-    for /f "tokens=1 delims=|" %%i in (token.txt) do (
+    for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
         set /a tok_qty=%%i 
     )
 
@@ -58,9 +58,7 @@ exit /b
     echo NEED A FUNCTION TO CREATE THESE DIRECTORIES
     call :loop "!tok_qty!" "!src!"
     echo NEED A FUNCTION TO DELETE CONTENTS OF "LABELS\INDIVS", "LABELS\BRIDGES", "LABELS\NESTED", AND THESE DIRECTORIES
-    rem pause
-    rem set "del_path=.\funcs\delete.bat"
-    rem call "!del_path!" :del_all_dir
+
 
     
 
@@ -139,15 +137,15 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
             set "file=%%j"
             
             call "funcs_rom_keywords.bat" :rom_n_labels "!file!" "!src!"
-            rem del "!src!\!file!"
+            del "!src!\!file!"
             rem echo -
             rem echo SOURCE "!src!"
             rem echo PATH "!path!\!file!"
             rem pause
         )
     )
-    set "del_path=.\funcs\delete.bat"
-    call "!del_path!" :del_all_dir
+    rem set "del_path=.\funcs\delete.bat"
+    rem call "!del_path!" :del_all_dir
 
     exit /b
 

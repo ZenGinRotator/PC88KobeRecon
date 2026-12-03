@@ -255,10 +255,8 @@ exit /b
 
     echo !write_this! > !file!
     if "!colct_path!" neq "" (
-        rem Echo encapped.bat - "!colct_path!\!rom_item!\!name!"
-
         set "get_path=.\funcs\labels\sort\collect.bat"
-        call "!get_path!" :get "!colct_path!\!rom_item!\" "!name!" "!src!"
+        call "!get_path!" :get "!colct_path!\!rom_item!" "!name!" "!src!"
     )
 
     
