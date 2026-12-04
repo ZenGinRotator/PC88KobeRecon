@@ -53,7 +53,6 @@ goto :eof
         )
     )
 
-    rem echo **** "!left!" "!right!"
 
     set "rom="
     call ".\funcs\labels\rom.bat" :find_rom_label "!name!" "!left!"
@@ -169,7 +168,7 @@ rem     or an aft-bridge (when finding the last character)
         del reduced_bridge.txt
     )
     set "db=!diff_bridges!|!o1_bridge!|!o2_bridge!|"
-    rem echo DB "!db!" bridge "!bridge!"
+    
     echo !db! > reduced_bridge.txt
     endlocal
 exit /b

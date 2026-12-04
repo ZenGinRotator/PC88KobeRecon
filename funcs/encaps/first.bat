@@ -26,8 +26,6 @@ goto :eof
     setlocal
     set "name=%~1"
     set "echo_verify=%~2"
-    rem echo EV "!echo_verify!"
-    rem pause
 
     if "!echo_verify!" neq "" (
         echo ------------------------------ "!name!" --------------------
@@ -118,8 +116,6 @@ exit /b
     set "out=!first_char!|!bridge!|"
 
     echo !out! > return.txt
-    echo "!out!"
-
 
     endlocal
 exit /b

@@ -62,10 +62,6 @@ goto :eof
     set "4_obj_type="
     set encap_item=
 
-rem echo ID ITEM "!item!"
- 
-
-    rem if exist type.txt ( del type.txt )
 
     set "type_args=!left!|!right!|!item!|!from_item!|"
     set "type_path=.\funcs\labels\type.bat"
@@ -129,16 +125,6 @@ rem echo ID ITEM "!item!"
     set "space_path=.\funcs\labels\sort\utils\spaces\remove.bat"
     call "!space_path!" :init_n_end "!from_item!"
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
-        rem set "no_init_space=%%i"
-    )
-
-    
-    
-    rem echo NO INIT SPACE "!no_init_space!"
-
-    rem call ".\funcs\labels\sort\utils\spaces.bat" :final_space "1" "!no_init_space!\" ""
-    for /f "tokens=1 delims=|" %%i in (return.txt) do (
-        rem echo GATHERED "%%i"
         set "no_init_space=%%i"
     )
 
@@ -155,27 +141,8 @@ rem echo ID ITEM "!item!"
     
 
     if "!has_space!" neq "T" (
-    rem from_item might be a single-spaced bridge or a multi-spaced bridge
-    rem Need to exclude these
-    rem echo item "!from_item!"
-    rem echo no_i "!no_init_space!"
-    
-
-
-
-
-    
-    rem DO A TEST ON NO-INIT-SPACE
-    REM MAEK SURE THERE IS NO INIT SPACE, \text1 text2 vs. \ text1 text2
-    rem Test for flushness on 1st word
-
-
-
-    REM MAKE SURE THERE IS NO TERMINATING SPACE, text text2\ vs. text1 text2\
-    rem Test for flushness on last word
-    set "eval_path=.\funcs\labels\sort\utils\spaces\eval.bat"
-    call "!eval_path!" :eval_ "!no_init_space!"
-    
+        set "eval_path=.\funcs\labels\sort\utils\spaces\eval.bat"
+        call "!eval_path!" :eval_ "!no_init_space!"
     )
     
     

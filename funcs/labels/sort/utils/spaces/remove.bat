@@ -23,43 +23,13 @@ goto :eof
 
     set "padded=\!item!"
     set "spc_indicator="
-    rem call ".\funcs\utils.bat" :delim_with_char "1" " " "!padded!"
-    rem for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
-        rem set "spc_indicator=%%i"
-    rem )
-
-    rem call ".\funcs\utils.bat" :delim_with_char "2" " " "!padded!"
-    rem for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
-        rem set "t=%%i"
-    rem )
-
-    rem if "!spc_indicator!" equ "\" (
-        rem if "!t!" neq " " (
-            rem rem set /a do_it+=1
-        rem )
-    rem )
-
-
-    rem echo -----
-    rem ECHO do IT "!do_it!"
-
-    
-    
-    rem set "return_this=!item!|"
-    rem if "!do_it!" equ "0" (
-        rem   echo !return_this! > return.txt
-        rem   rem exit /b
-    rem )
-
+  
 
     set "mod="
     call :no_init "1" "!item!" ""
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "mod=%%i|"
     )
-    
-    rem echo !mod! > return.txt
-    rem echo MOD "!mod!"
     
     call :final_space "1" "!mod!\" ""
 
@@ -82,12 +52,10 @@ exit /b
     )
 
     if "!item!" equ " " (
-        rem if "!token!" neq "1" (
         set "saved=!saved!|"
         echo !saved! > return.txt
         
         exit /b
-        rem )
     )
 
     if "!saved!" equ "" (
@@ -108,7 +76,6 @@ exit /b
 :final_space
     setlocal
     set "token=%~1"
-    rem set "char=%~2"
     set "phrase=%~2"
     set "gathered=%~3"
     set "item="
@@ -117,7 +84,6 @@ exit /b
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "item=%%i"
     )
-    rem echo ITEM "!item!"
 
     if "!item!" equ " " (
         set "gathered=!gathered!|"

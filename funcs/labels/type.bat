@@ -31,12 +31,7 @@ goto :eof
     )
 
 
-    
-rem echo CALL TEXT_TYPE
-rem ECHO "!left!"
-rem echo "!right!"
-rem echo "!item!"
-rem echo "!from_item!"
+
     rem encap structures within file names
     rem "bridge(label)"
     rem "(label)"

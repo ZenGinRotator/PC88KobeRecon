@@ -81,7 +81,7 @@ exit /b
 
 
     call ".\funcs\verify\by_label.bat" :reconstruct2
-    echo FINAL NAME "!name!"
+    rem echo FINAL NAME "!name!"
     
     
     rem comparing the constructed file name with the file name
@@ -103,7 +103,16 @@ exit /b
         )
     )
     if "!is_same!" equ "2" (
-        echo MOVE NAME "!name!" to a "done" folder
+        echo MOVE NAME to a "done" folder
+        set "old="
+        for /f "tokens=*" %%i in (dest_dir.txt) do (
+            rem set "old=!old!%%i!brk!"
+            echo "" > "%%i"
+        )
+        rem echo ---- OLD ----
+        rem ECHO "!old!"
+        
+        rem echo DEST_DIR "!dir!\!name!"
     )
 
 

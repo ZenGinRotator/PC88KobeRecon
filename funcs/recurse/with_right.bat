@@ -33,8 +33,7 @@ goto :eof
     set "name=%~3"
     set "src=%~4"
     
-    
-rem ECHO doir bridge *
+
     set token=
     set left=
     set right=
@@ -74,11 +73,7 @@ rem ECHO doir bridge *
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "delimed_right=%%i"
     )
-    rem echo DOIR: FROM ITEM "!item!"
-rem echo DELIMD RIGHT "!delimed_right!"
-rem echo RIGHT "!right!"
-rem echo APPENDED "!item!\"
-   
+
    
   
     if "!delimed_right!" equ " " (

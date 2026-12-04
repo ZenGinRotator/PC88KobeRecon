@@ -130,7 +130,7 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
         rem for %%i in ("SAMPLE\INDIV\STAGE_1\SUBSET\*") DO (
             rem for %%i in ("SAMPLE_FILE_NAMES\*") DO (
         set "path=%%i"
-        echo PATH "!src!"
+        REM echo PATH "!src!"
         set /a qty+=1
         echo QTY "!qty!"
         for /f "tokens=%~1 delims=\" %%j in ("!path!") do (
@@ -138,10 +138,6 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
             
             call "funcs_rom_keywords.bat" :rom_n_labels "!file!" "!src!"
             del "!src!\!file!"
-            rem echo -
-            rem echo SOURCE "!src!"
-            rem echo PATH "!path!\!file!"
-            rem pause
         )
     )
     rem set "del_path=.\funcs\delete.bat"

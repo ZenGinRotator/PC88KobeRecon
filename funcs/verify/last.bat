@@ -13,12 +13,11 @@ goto :eof
     set "last_bridge=%~3"
     set "echo_verify=%~4"
 
-   rem echo VLB bridge "!last_bridge!" "!last_char!"
     rem Collecting option chars
     set o1_right=
     set o2_right=
 
-    REM echo VERIFY "LAST BRIDGE" "!last_bridge!"
+
 
     call ".\funcs\encaps\chars.bat" :primary_and_optn_chars "!last_char!"
 

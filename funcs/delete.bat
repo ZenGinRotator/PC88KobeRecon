@@ -60,6 +60,7 @@ goto :eof
     if exist spaces.txt ( del spaces.txt )
     if exist return.txt ( del return.txt )
     if exist rom.txt ( del rom.txt )
+    if exist dest_dir.txt ( del dest_dir.txt )
     rem if exist "ERRORS\" (
     rem     call :del_errors "ERRORS" "CHARS" "FIRST"
     rem     call :del_errors "ERRORS" "CHARS" "LAST"

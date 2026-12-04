@@ -27,9 +27,7 @@ goto :eof
 
 :rec_left
     setlocal
-    rem echo REC_LEFT
-    rem PAUSE
-        rem ECHO * doil 2 *
+   
     set "doils2=%~1"
     set "encap_type=%~2"
     set "name=%~3"
@@ -78,9 +76,7 @@ goto :eof
         set "optn2_right=%%i"
     )
    
-    rem echo "ITEM " "!item!"
-    rem echo REAC_LEFT ITEM "!item!" "!add_space!"
-    
+   
    
     set from_item=
     call ".\funcs\utils.bat" :delim_with_char "!ttoken!" "!left!" "!item!"
