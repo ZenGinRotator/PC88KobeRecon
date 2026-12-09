@@ -11,7 +11,7 @@ goto :eof
     set "qty=%~2"
     set "item=%~3"
     set "is_blank=%~4"
-    rem item = #<something>|, where something is label, bridge, or a space-bridge of unknown length
+    rem item = :<something>|, where something is label, bridge, or a space-bridge of unknown length
     
     set "alpha=B"
 

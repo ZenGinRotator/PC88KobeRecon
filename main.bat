@@ -219,10 +219,11 @@ set "src9=SAMPLES_SELECTED\1_ENCAP_1_DIFF_LETTER_BRIDGE"
 SET "src10=SAMPLE_SELECTED\DIFF_LENGTH_NESTED"
 SET "src11=SAMPLES_SELECTED\3_ENCAP"
 SET "src12=SAMPLES_SELECTED\3_ENCAP - Copy"
-call "funcs_match_chars.bat" :do_match "!src12!"
+rem call "funcs_match_chars.bat" :do_match "!src12!"
 rem call "funcs_last_sample_data.bat" :make_samples
 rem ECHO HI 
 rem call ".\funcs\utils.bat" :print
+CALL :prep_loop
 
 ECHO --------------------------------- DONE ----
 echo RECONSTRUCT ERRORS:
@@ -232,6 +233,57 @@ for %%i in ("RECONSTRUCT_ERRORS\*") do (
 
 PAUSE
 goto :eof
+
+:loop_archv
+    setlocal
+    set "slash=%~1"
+    set "src=%~2"
+
+
+rem qty=308
+rem ----- "Apple Club Data Shuu (#01 Sailor Fuku).d88" -----
+rem "*************************************************************"
+rem "BY LABEL CONSTRUCT ERROR: constructed name vs input name"
+rem "Apple Club Data Shuu (.d88"
+rem VS
+rem "Apple Club Data Shuu (#01 Sailor Fuku).d88"
+rem replace # with :, because the inclusion of the latter is not permitted
+rem within a file name, by Windows
+rem qty=171
+    pause
+
+    set /a qty=528
+    for /d %%i in ("!src!\*") do (
+        for %%j in ("%%i\*") do (
+            set /a qty+=1
+            echo "!qty!"
+            for /f "tokens=%~1 delims=\" %%k in ("%%j") do (
+                rem echo NAME "%%k"
+                set "name=%%k"
+                call "funcs_rom_keywords.bat" :rom_n_labels "!name!" ""
+            )
+            del "%%j"
+           
+        )
+    )
+    endlocal
+exit /b
+
+:prep_loop
+    setlocal
+    set "src=ARCHV_RECON"
+    set "sl_path=.\funcs_match_chars.bat"
+    call "!sl_path!" :slash_qty "1" "!src!"
+    for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
+        rem echo SLASH "%%i"
+        set "o_slash=%%i"
+    )
+    set /a slash=!o_slash!+1
+    echo SLASH !slash!
+    call :loop_archv "!slash!" "!src!"
+
+    endlocal
+exit /b
 
 set "a=hiby"
 set aone=

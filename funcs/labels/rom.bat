@@ -51,17 +51,17 @@ goto :eof
 
 
     rem file name without rom name before first encapsulator (primary or optional)
-    call ".\funcs\utils.bat" :delim_with_char "1" "!left!" "PAD#!name!"
+    call ".\funcs\utils.bat" :delim_with_char "1" "!left!" "PAD:!name!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "rom=%%i"
     )
 
-    if "!rom!" equ "PAD#" (
+    if "!rom!" equ "PAD:" (
         echo "" > return.txt
     )
 
     rem file name with rom label, in which the former has or does not have an encapsulator (primary or optional)
-    call ".\funcs\utils.bat" :delim_with_char "2" "#" "!rom!"
+    call ".\funcs\utils.bat" :delim_with_char "2" ":" "!rom!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "rom=%%i"
     )

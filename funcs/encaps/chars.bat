@@ -28,7 +28,6 @@ goto :eof
     setlocal
     set "name=%~1"
     set "show_out=%~2"
-    echo "!brk!" NAME: -- "!name!" ---
    
 
     if exist first_char.txt ( del first_char.txt )

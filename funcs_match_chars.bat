@@ -130,15 +130,38 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
         rem for %%i in ("SAMPLE\INDIV\STAGE_1\SUBSET\*") DO (
             rem for %%i in ("SAMPLE_FILE_NAMES\*") DO (
         set "path=%%i"
+        echo PATH "!path!"
         REM echo PATH "!src!"
         set /a qty+=1
-        echo QTY "!qty!"
+        echo ITEM QTY "!qty!"
+        ECHO ---
         for /f "tokens=%~1 delims=\" %%j in ("!path!") do (
             set "file=%%j"
             
             call "funcs_rom_keywords.bat" :rom_n_labels "!file!" "!src!"
             del "!src!\!file!"
         )
+
+        rem deleting the alts directory if the rom-specific directory has 
+        rem     such a directory
+        set "alts="
+        for  %%j in ("!path!\*") do (
+            echo alts ? "%%j"
+        )
+
+        for /d %%j in ("!path!\*") do (
+            echo alts /d "%%j"
+        )
+
+        for %%j in ("!path!") do (
+            echo /// "%%j"
+        )
+
+        for /d %%j in ("!path!") do (
+            echo \\\ "%%j"
+        )
+        rem deleting the rom-specific directory
+        rd "!path!"
     )
     rem set "del_path=.\funcs\delete.bat"
     rem call "!del_path!" :del_all_dir

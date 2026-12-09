@@ -73,7 +73,7 @@ rem Use this function to save bridges, indivs, or nested labels
     )
     rem echo "!is_blank!"
 
-    rem Need to exclude  bridges that need future recursion using DOIR# & DOIL#
+    rem Need to exclude  bridges that need future recursion using DOIR: & DOIL:
     rem I might have an existing function that can be used to identify bridges matching these characteristics.
     set file=bridges.txt
     set "file_code=BRIDG"

@@ -83,7 +83,7 @@ exit /b
         if "!qty!" equ "!positn!" (
              set "gotn=%%i"
              set "label="
-            call ".\funcs\utils.bat" :delim_with_char "1" "#" "!gotn!"
+            call ".\funcs\utils.bat" :delim_with_char "1" ":" "!gotn!"
             for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
                 set "label=%%i"
             )

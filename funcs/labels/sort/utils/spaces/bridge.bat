@@ -1,5 +1,5 @@
 setlocal EnableDelayedExpansion
-set "space_saver=#"
+rem set "space_saver=:"
 set delimtxt=delimited.txt
 
 set "end_mark=|"
