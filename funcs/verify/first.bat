@@ -95,15 +95,6 @@ goto :eof
 rem ERRORS\CHARS\FIRST
     set first_chr_func=
     if "!not_reduced!" neq "0" (
-        rem if "!echo_verify!" neq "" (
-        rem     set fail=
-        rem     call ".\funcs\encaps\last.bat" :out "!ops!" !first_chr_func!" "!fail!" 
-        rem )
-        rem set "first_char=!first_char!|"
-        rem echo !first_char! > "RECONSTRUCT_ERRORS\!phrase!.txt"
-        rem echo FIRST CHAR ERROR, FILE NAME: "!phrase!"
-        rem pause
-        rem exit /b
 
         set "one=!first_chr_func!|!not_reduced!"
         set "two=!ops!|!echo_verify!"

@@ -34,6 +34,9 @@ goto :eof
     )
   
     set "pad_last_bridge=PAD!last_bridge!"
+    echo LAST "!last_char!"
+    echo 01 right "!o1_right!"
+    echo 02 right "!o2_right!"
  
 
 
@@ -65,20 +68,36 @@ goto :eof
 
     rem ERRORS\CHARS\LAST
     set "last_chr_func=L"
+
+
+
+    echo NOT REDUCED "!not_reduced!" "!pad_last_bridge!"
+
+
+    rem this is a hot-fix for when the phrase contains an @ ampersand char,
+    rem and we use the ampersand char as a default character.
+    rem Using a default char to delimit a phrase that is intended to 
+    rem     contain that default character causes a false-positive error
+    rem A fix for when an indiv contains a "@" as in the example file name,
+    rem     "file name with an indiv label (@ ampersanned label)" that leads
+    rem     to an empty label error
+    SET /A avoid=0
+    if "!not_reduced!" equ "2" (
+        set /a avoid+=1
+    )
+
+    if "!last_char!" equ "@" (
+        set /a avoid+=1
+    )
+
+    if "!avoid!" equ "2" (
+        set /a not_reduced=0
+    )
+
+    rem end of hot-fix
+
     if "!not_reduced!" neq "0" (
-        rem if "!echo_verify!" neq "" (
-        rem     set fail=
-        rem     call ".\funcs\encaps\last.bat" :out "!ops!" "!last_chr_func!" "!fail!"
-        rem )
-
-        rem return error
-        rem set "last_char=!last_char!|"
-        rem echo !last_char! > "RECONSTRUCT_ERRORS\!phrase!.txt"
-        rem echo LAST CHAR ERROR, FILE NAME: "!phrase!"
-        rem PAUSE
-        rem EXIT /B
-
-
+      
         set "one=!last_chr_func!|!not_reduced!"
         set "two=!ops!|!echo_verify!"
         set "three=ERRORS\CHARS\LAST|!phrase!"
