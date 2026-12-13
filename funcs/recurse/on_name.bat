@@ -24,7 +24,7 @@ goto :eof
 
 
 
-:recurse_on_group2
+:recurse_on_grp2
     setlocal
     set "recs=%~1"
     set "src=%~2"
@@ -170,7 +170,7 @@ goto :eof
     set "recs=!ttoken!|!primes!|!name!|!o1s!|!o2s!"
 
 
-    call :recurse_on_group2 "!recs!" "!src!"
+    call :recurse_on_grp2 "!recs!" "!src!"
 
     endlocal
 exit /b

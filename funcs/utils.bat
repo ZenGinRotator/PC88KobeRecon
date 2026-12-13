@@ -92,7 +92,6 @@ rem return.txt
 rem sec_qty
 rem sec_largest_qty
 rem spaces.txt SPCS
-rem struct.txt
 
 rem third_qty
 rem third_largest_qty

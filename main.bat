@@ -411,22 +411,14 @@ exit /b
 
 :samples
     setlocal
-    REM call :none ""
+
     REM call :none ".d88"
-     rem call :same ""
-     rem call :same ".d88"
+   
      rem call :alternating ""
      rem call :alternating ".d88"
     endlocal
 exit /b
 
-:none
-    setlocal
-    set "ext=%~1"
-    call "funcs_rom_keywords.bat" :start "%none_blank%!ext!"
-    call "funcs_rom_keywords.bat" :start "%none_full%!ext!"
-    endlocal
-exit /b
 
 REM CAUSES AN ERROR
 REM FILE "X (indiv pare one)(indiv pare two)"
