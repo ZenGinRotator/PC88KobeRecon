@@ -151,7 +151,6 @@ set vvv=
     rem echo t "!t!"
     rem echo f
  pause
- rem call "funcs_rom_keywords.bat" :traverse "2" "(" ")" "x y z"
  rem pause
  rem goto :eof
 rem goto :eof
@@ -185,11 +184,6 @@ call :v_bar "" " "
 call :v_bar " " " "
 call :v_bar "  " " "
 
-
-
-rem call :all_bridges
-rem call :no_bridges
-rem call :neighb
 rem call :run_samples
 rem call ".\funcs\encaps\last" :find_last_char "" "ROM[s][s]{c}{c}(p)(p).d88"
 
@@ -345,7 +339,6 @@ rem Need to implement references to quantitity directory within
 rem ... messages.
 @ call "funcs_msg.bat" :before_list "%args%"
 pause
-@ call "funcs_list.bat" :list_gen "%args%" "!args2!"
 @ call "funcs_msg.bat" :after_list "%args%"
 pause
 echo > "%lm%"
@@ -1206,88 +1199,7 @@ exit /b
 
 
 
-:all_bridges
-setlocal
- set "a1=(a a (b b) c c)"
- set "d1=(double)"
- set "s1=(single)"
- set "e1=(e e (f f) (g g) h h)"
 
-echo "%equ_border%"
-call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z z y [x] S T { c c } { d d } FART {e e} [x] [m m [n n] [o o] [p p] q q] BRO  {fix it} !a1! [E E]"
-echo "%equ_border%"
- rem goto :eof
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z [x] [x] [m m [n n] [o o] [p p] q q]  [m m [n n] [o o] [p p] q q] !a1!"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z[m m [n n] [o o] [p p] q q] BRO !a1! C !d1! [E] !s1! [Belly] B !e1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z [x] [x] [m m [n n] [o o] [p p] q q] BRO [m m [n n] [o o] [p p] q q] !a1!"
-echo "%equ_border%"
-  call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr  "Y Z !a1! C !d1! E !s1! B !e1!X.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr  "Y Z !a1! C !d1! E !e1! B !s1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1! C !d1! E !e1! B !s1!X.d88"
-echo "%equ_border%"
-call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr  "Y Z !d1! C !a1! E !s1! B !e1!.d88"
-echo "%equ_border%"
-call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1! C !a1! E !s1! B !e1!X.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1! C !a1! E !e1! B !s1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1! C !a1! E !e1! B !s1!X.d88"
-echo "%equ_border%"
-
-endlocal
-exit /b
-
-:no_bridges
-setlocal
- set "a1=(a a (b b) c c)"
- set "d1=(double)"
- set "s1=(single)"
- set "e1=(e e (f f) (g g) h h)"
- echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1!  !d1! !s1! !e1!.d88"
-echo "%equ_border%"
-  call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1!  !d1! !s1! !e1!X.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1!  !d1! !e1! !s1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1!  !d1! !e1! !s1!X.d88"
-echo "%equ_border%"
-call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1!  !a1! !s1! !e1!.d88"
-echo "%equ_border%"
-call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1!  !a1! !s1! !e1!X.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1!  !a1! !e1! !s1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1!  !a1! !e1! !s1!X.d88"
-echo "%equ_border%"
-
-endlocal
-exit /b
-
-:neighb
-
-setlocal
- set "a1=(a a (b b) c c)"
- set "d1=(double)"
- set "s1=(single)"
- set "e1=(e e (f f) (g g) h h)"
-
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1! !s1! !e1! !a1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !d1! !s1! !e1! !a1!X.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1! C !e1! E !d1! B !s1!.d88"
-echo "%equ_border%"
- call "funcs_rom_keywords.bat" :trav_parenth_curl_sqr "Y Z !a1! C !e1! E !d1! B !s1!X.d88"
-echo "%equ_border%"
-
-endlocal
-exit /b 
 
 :border_and_file
     setlocal

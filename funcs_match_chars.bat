@@ -164,7 +164,6 @@ set "t9=[S2 +]BRIDGE 1 (P1 +) BRIDGE 2 {C1+} - Copy"
         rd "!path!"
     )
     rem set "del_path=.\funcs\delete.bat"
-    rem call "!del_path!" :del_all_dir
 
     exit /b
 

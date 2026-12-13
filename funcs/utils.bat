@@ -96,7 +96,6 @@ rem struct.txt
 
 rem third_qty
 rem third_largest_qty
-rem three.txt
 rem token.txt
 rem type.txt
 
