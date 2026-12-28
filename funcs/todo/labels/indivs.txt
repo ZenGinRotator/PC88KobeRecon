@@ -1,0 +1,290 @@
+
+-- .txt -- (exclude from pc classic but group into their own directory on computer)
+1&2 guide
+character info
+cheat
+cheat disk readme
+compilation info
+control guide
+controls ** in more than 1 category
+controls and cheats
+copy protection **
+CT readme
+demo readme
+demo readme 2
+easter egg names
+guide
+guide 1
+guide 2
+hack version readme
+handbook
+hint
+hints
+I+II readme
+item info
+item list
+japanese rulebook
+japanese rulebook readme
+LOGiN version readme
+magic list
+manual ** in two categories
+manual 2 ** in two categories
+map **
+map collection BUG readme
+map collection DMG readme
+map collection FC SLR1 readme
+map collection FC SLR2 readme
+map collection FUNBOOK readme
+map collection HISSHO2 readme
+map collection MISC readme
+map collection MSX CHP readme
+map collection MSX readme
+map collection MSX2 readme
+map collection PC100 readme
+map collection PCENGINE readme
+map collection readme
+map collection SEGA CHP readme
+map collection TECHPOLI readme
+map collection X68 readme
+map collection YUGEKISH readme
+monster reference
+music disk readme
+Music Gallery readme
+music mode **
+note
+password info
+passwords
+patch notes
+player's guide **
+ports
+powerup program readme
+prologue
+quick reference & hints, "&" Is a problem?
+quiz answers
+readme
+readme 2
+readme 3
+readme 4
+reference card
+rulebook
+Scenario 2 manual
+Scenario 2 operation manual
+secrets
+secrets 2
+Skirt Mekuri
+solution
+solution 2
+spell book
+spell list
+SR readme
+Super Version readme
+tips
+unofficial
+User disk readme
+v3.0 compilation info
+Version Up Ban readme
+walkthrough **
+walkthrough 2
+weapon list
+
+-- What to do with this? --
+bad sectors,
+
+-- .7z --
+extras ** these need to be extracted
+
+
+-- .pdf -- *need to manually open these files to determine content (whether boxart, manual, etc.)
+addendum
+adventure diary
+character design sketches
+character list
+course manual
+data list
+finger technique
+flyer
+guide book
+hint book
+level 4 guide
+liner notes
+LOGiN supplement
+LOGiN supplement - action manual
+LOGiN supplement - guide
+manual ** in two categories
+manual 2 ** in two categories
+map **
+map submission information
+maps
+operation manual
+package **
+partial manual
+photobook
+player's guide **
+protective charm
+quick reference
+reference
+Sofbox manual
+Sofbox package front
+Sofbox package rear
+start guide
+starting guide
+sub manual
+Ura Manual 2
+walkthrough **
+
+
+
+-- .png --
+bag
+cards
+controls ** in more than 1 category
+copy protection failure image
+map **
+package **
+package front **
+walkthrough 01 - Takyuu
+walkthrough 02 - Hurdle
+walkthrough 03 - Wrestling
+walkthrough 04 - Marathon
+walkthrough 05 - Volleyball
+walkthrough 06 - Judo
+walkthrough 07 - Suiei
+walkthrough 08 - Limbo
+
+-- .gif --
+color weak points
+copy protection **
+manual cover **
+map **
+package rear
+weak points
+
+-- .jpg --
+color card
+contract
+cover
+hint photo
+hint photo 2
+load instructions
+manual addendum
+manual cover **
+manual cover front
+manual cover rear
+manual cover spine
+manual errata
+map **
+map sheet
+mecha drawing
+melody module musical notation
+mousepad
+package **
+package front **
+package rear **
+package rear 1
+package rear 2
+profile
+score book cover
+secret color code card
+skills list
+Sofbox FD Disk A
+Sofbox FD Disk B
+Sonosheet front
+Sonosheet rear
+
+
+
+-- .wav --
+melody module #1.... #6
+
+-- .mp3 --
+Sonosheet 1. Prologue - Theme from Alpha
+Sonosheet 2. CHRIS
+Sonosheet Opening
+Sonosheet Track 1
+Sonosheet Track 2
+
+-- .tI1/.tl1 --
+source code
+
+
+QUASI88 can load between 0 and 6 disks
+2-6 disks, use m3u -> can m3u list more than 6 disks?
+
+4MHz
+boot 1A-2F,
+boot 1MHz
+Boot disk
+boot N mode 
+boot N mode MON L
+boot N mode MON L G8800
+demo
+Demo disk
+demo version
+readme
+LOGiN version
+demo version
+English CP-M version
+hold @+GRPH
+hold Esc
+MDRV2
+Number=00000
+pass=2264062 YUKIO 85122401
+pass=AHONOOH
+RUN MAD.M88
+RUNMAD1.M88, RUN MAD2.M88
+RUN MADDD.M88
+RUN MADSTT.M88
+RUN MENU
+RUN menu0
+RUN UNIG
+self-destructs
+Sonosheet
+V1 mode
+V1 mode, 85463
+V1 mode, 89716
+V1 mode, 281011
+V1 mode, GAME
+V1 mode, LOAD CAS MON R Ctrl-B RUN
+V1 mode, LOAD CAS, F5 to start
+V1 mode, LOAD KIYA
+V1 mode, MON R
+V1 mode, MON R Ctrl+B RUN
+V1 mode, MON R Ctrl-B LOAD CAS
+V1 mode, MON R G8F00
+V1 mode, MON R GE702
+V1 mode, MON R, press S
+V1 mode, MON RDATA Ctrl-B LOAD CAS RUN
+V1 mode, password=XTAL
+V1 mode, RUN DRK1
+V1 mode, RUN M88
+V1 mode, RUN MPD1
+V1 mode, RUN TANTEI
+V1 mode, ....
+
+V1H mode
+V1S mode
+
+melody module crack -- don't know what to do with this
+mkII/mk2/mkii - Is this a hardware revision of PC-8801?
+Music Box
+music disk
+Music Gallery
+music mode **
+opening story & music mode -- Is the "&" a problem?
+read-only
+RUN BATTLE -- What is the meaning?
+RUN m
+RUN MAD.M88
+RUN MAD1.M88, RUN MAD2.M88
+RUN MADDD.M88
+RUN MADSTT.M88
+RUN MENU
+RUN menu0
+RUN UNIG
+sample game
+sample version
+ramdisk autodetect
+SB2 version -- refers to 6 channel sound, over the original 3-channel sound chip
+self-destructs
+Sound Board II demo
+unofficial music disk

@@ -1,0 +1,25 @@
+-- file formats -
+
+-- need to decompress manually/automatically
+.7z
+
+-- file formats -need to add to config file within Project Eris
+.t88
+.cmt
+.d88
+.tl1
+
+
+-- manuals, packages, boxarts
+.gif
+.jpg
+.png
+
+
+
+.pdf
+.txt
+
+-- sound files --
+.mp3
+.wav
