@@ -45,7 +45,19 @@ exit /b
 
 
 
+:last_token
+    setlocal
+    set "token=%~1"
+    set "phrase=%~2"
+    set "last=%~3"
 
+    
+
+
+    set /a token=!token!+1
+    call :last_token "!token!" "!phrase!" "!last!"
+    endlocal
+exit /b
 
 rem Function to determine if any optional characters exist
 

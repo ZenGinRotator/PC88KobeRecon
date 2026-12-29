@@ -7,6 +7,10 @@ set "dir=LABELS"
 rem call :rec "1" "hi there"
 rem call :all "!dir!"
 call :find7z
+call ".\funcs\encaps\last.bat" :recurse_to_end "1" "." "this.has. many .extensiosn "
+for /f "tokens=1 delims=|" %%i in (old_item.txt) do (
+    echo LAST "%%i"
+)
 echo -- END --
 pause
 rem This algorith needs to be added to unzip algorithm
@@ -16,17 +20,26 @@ rem     to account for file names containing "... Vol. ..." within the file name
     setlocal
     set "src=LABELS - Copy\BRIDGES\.7z"
     for %%i in ("!src!\*") do (
+        set "path=%%i"
+        call ".\funcs_match_chars.bat" :slash_qty "1" "!path!"
+        for /f "tokens=1 delims=|" %%j in (slash_qty.txt) do (
+            set /a wrd_tokn=%%j-1
+        )
 
-        call ".\funcs\utils.bat" :delim_with_char "3" "." "%%i"
+        set "wrd="
+        call ".\funcs\utils.bat" :delim_with_char "!wrd_tokn!" "\" "!path!"
         for /f "tokens=1 delims=|" %%j in (%delimtxt%) do (
-            set "t=%%j"
+            rem ECHO word "%%j"
+            set "wrd=%%j"
         )
-        echo t "!t!"
-        if "!t!" equ "7z" (
-echo "%%i"
+        call ".\funcs\encaps\last.bat" :recurse_to_end "1" "." "!wrd!"
+        for /f "tokens=1 delims=|" %%i in (old_item.txt) do (
+            rem echo LAST "%%i"
+            set "last=%%i"
         )
-        
-       
+        if "!last!" equ "7z" (
+            echo "!wrd!" "!last!"
+        )
     )
     
     endlocal
