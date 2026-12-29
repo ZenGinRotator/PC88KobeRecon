@@ -3,10 +3,9 @@
 setlocal EnableDelayedExpansion
 set delimtxt=delimited.txt
 rem need LABELS\ROMS, LABELS\BRIDGES, LABELS\NESTED, LABELS\INDIVS
-set "dir=LABELS"
-rem call :rec "1" "hi there"
-rem call :all "!dir!"
-call :find7z
+set "dir=LABELS - Copy"
+call :all "!dir!"
+rem call :find7z
 call ".\funcs\encaps\last.bat" :recurse_to_end "1" "." "this.has. many .extensiosn "
 for /f "tokens=1 delims=|" %%i in (old_item.txt) do (
     echo LAST "%%i"
@@ -48,114 +47,149 @@ exit /b
 :all
     setlocal
     set "dir=%~1"
-    call :list "!dir!\INDIVS"
-    call :list "!dir!\ROMS"
+    call :list2 "!dir!\INDIVS"
+    call :list2 "!dir!\ROMS"
     rem call :list "!dir!\BRIDGES"
-    call :list "!dir!\NESTED"
+    call :list2 "!dir!\NESTED"
     endlocal
-exit /b 
-:list
+exit /b
+
+:list2
     setlocal
-    
+
     set "dir=%~1"
     for /d %%i in ("!dir!\*") do (
-        rem echo  DIR "%%i"
-        set "path=%%i"
-        call ".\funcs_match_chars.bat" :slash_qty "1" "!path!"
-        for /f "tokens=1 delims=|" %%j in (slash_qty.txt) do (
-            rem echo "%%j"
-            set /a wrd_tokn=%%j-1
-            set "wrd=%%i"
-        )
-        set "src="
-        call ".\funcs\utils.bat" :delim_with_char "1" "\" "!dir!"
-        for /f "tokens=1 delims=|" %%j in (%delimtxt%) do (
-            set "src=%%j"
-        )
-        call :delim "!wrd_tokn!" "!wrd!" "!path!" "!src!"
+        call :delim_path "!dir!" "%%i"
     )
-    echo ---
+
     endlocal
 exit /b
 
-
-:delim
+:delim_path
     setlocal
-    set "wrd_tokn=%~1"
-    set "dir=%~2"
-    set "path=%~3"
-    set "src=%~4"
-    rem echo delim "!wrd_tokn!" "!dir!"
-    for /f "tokens=%~1 delims=\" %%i in ("!dir!") do (
-        echo subdir "%%i"
-        call :rec "1" "%%i \" "!path!" "!src!"
+    set "root=%~1"
+    set "path=%~2"
+    rem need 1st token, using \, within path
+    rem 1st token=LABELS - Copy
+
+    call ".\funcs\utils.bat" :delim_with_char "1" "\" "!path!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "root=%%i"
     )
-    
+
+
+    rem need last token, using \, within path
+    set "last_token="
+    call ".\funcs_match_chars.bat" :slash_qty "1" "!path!"
+    for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
+        set /a last_token=%%i-1
+    )
+    set "last="
+    call ".\funcs\utils.bat" :delim_with_char "!last_token!" "\" "!path!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "last=%%i"
+    )
+    rem echo PATH to copy "!path!"
+    rem echo LAST "!last!"
+    set "root=!root!\ALL"
+    ECHO ---
+    echo MAKE ROOT "!root!"
+    call :rec2 "1" " " "!last!" "!root!" "!path!"
     endlocal
 exit /b
 
-:rec
+:rec2
     setlocal
+    rem echo REC
     set "token=%~1"
-    set "dir=%~2"
-    set "path=%~3"
-    set "src=%~4"
-rem echo TOKEN "!token!" "!dir!"
+    set "char=%~2"
+    set "phrase=%~3"
+    set "root=%~4"
+    set "path=%~5"
+
     set "item="
-    call ".\funcs\utils.bat" :delim_with_char "!token!" " " "!dir!"
+    call ".\funcs\utils.bat" :delim_with_char "!token!" "!char!" "!phrase!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "item=%%i"
     )
-rem echo TEST "!item!"
-    
-    if "!item!" equ "\" (
+
+    if "!item!" equ " " (
+        rem echo **EMPTY CONTENTS OF DIR PATH 
+        call :del "!path!"
+        rem echo **DELETE DIR PATH "!path!"
         exit /b
     )
+    rem echo "!item!"
+    call :no_comma "!item!"
+    for /f "tokens=1 delims=|" %%i in (return.txt) do (
+        set "item=%%i"
+    )
 
-    rem echo item "!item!"
-    call :de_comma "!item!" "!path!" "!src!"
-
+    rem echo no comma "!item!"
+    if "!item!" neq " " (
+        call :copy_2 "!path!" "!root!" "!item!"
+    )
     set /a token=!token!+1
-
-    call :rec "!token!" "!dir!" "!path!" "!src!"
+    call :rec2 "!token!" "!char!" "!phrase!" "!root!" "!path!"
     endlocal
 exit /b
 
-rem remove commas appended at end of word
-rem exclude "-" dashes when they occur as word
-:de_comma
+:no_comma
     setlocal
-    set "wrd=%~1"
-    set "path=%~2"
-    set "src=%~3"
-    rem catch "-"
-    if "!wrd!" equ "-" (
+    set "labels=%~1"
+
+    set /a stop=0
+    if "!labels!" equ "-" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "no" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "to" (
+        set /a stop+=1
+    )
+
+    if "!stop!" neq "0" (
+        set "empty=|"
+        echo !empty! > return.txt
         exit /b
     )
+
+
 
     set "item="
-    call ".\funcs\utils.bat" :delim_with_char "1" "," "!wrd!"
+    call ".\funcs\utils.bat" :delim_with_char "1" "," "!labels!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
-        rem echo "%%i" will be a dir
-        set "wrd=%%i"
-        rem echo copy contents of path "!path!" into "!src!\ALL\!wrd!"
-        call :copy_all "!path!" "!src!\ALL\!wrd!"
-        REM NEED TO DIFFERENTIATE BETWEEN DIFFERENT FILE EXTENSIONS
-        rem set "item=%%i"
-
+        set "item=%%i|"
     )
-
-
+    echo !item! > return.txt
+    
     endlocal
 exit /b
 
-:copy_all
+
+:copy_2
     setlocal
-    set "src=%~1"
-    set "dest=%~2"
-    for %%i in ("!src!\*") do (
-        echo copy "%%i" into "!dest!"
+    set "path=%~1"
+    set "root=%~2"
+    set "labels=%~3"
+
+    rem echo COPY CONTENTS OF  "!path!" into "!root!\ALL\!labels!"
+    for %%i in ("!path!\*") do (
+        echo copy "%%i" into "!root!\!labels!"
     )
-    set "dest=%~2"
+    endlocal
+exit /b
+
+:del
+    setlocal
+
+    set "path=%~1"
+    for %%i in ("!path!\*") do (
+        echo DELETE FILE "%%i"
+    )
+    ECHO DELETE PATH "!path!"
     endlocal
 exit /b
