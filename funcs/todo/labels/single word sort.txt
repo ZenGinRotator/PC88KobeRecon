@@ -1,0 +1,87 @@
+example: Boot disk in LABELS/Boot disk
+
+
+directory 1: Boot
+Boot
+    | Boot disk
+        | all files containing "Boot disk"
+
+
+directory 2: disk
+disk
+    | Boot disk
+        | all files containing "Boot disk"
+
+
+-- Procedure --
+1.  for each directory within directory "LABELS/"
+    append a terminating character onto the directory name (ex: "Boot disk /")
+2. get the directory name of 1 or many words
+3. recurse across the directory name using " " as delimiting character (ex: "Boot", "disk")
+4. for each recursed-from word within directory name (ex: "Boot", "disk"),
+    create a directory named similrly to that single word (ex: directory "Boot", directory "disk")
+    a. for each file in the directory name (ex: "Boot disk"),
+        copy that file into the similary-named directory (ex: F copied to directory "Boot", F copied to directory "disk")
+        i. copy file F into directory "Boot"
+        ii. copy file F into directory "disk"
+
+
+
+
+missing files within Hard-sha no Shachou ga... directory: this file name is too long
+
+extensions to sort
+pdf, jpg, gif, png
+wav mp3/4, ti1
+
+-- keywords to identify --
+1MHz
+2HD
+4MHz - d88
+access
+addendum - .pdf, .jpg
+adventure diary - .pdf
+quiz answers - .txt
+b - lowercase, don't know the significance of these .d88 files
+bad sectors - sort and keep, and find replacement disks for bad sectors
+BGM - txt, d88
+book - pdf
+Book - pdf, .d88, .txt, .jpg
+Boot 1MHz
+Boot disk - Do I need to sort?
+boot N mode MON L G8800
+boot 1A-2F
+boot N mode
+boot N mode MON L
+Box - d88, txt, jpg, pdf
+Bug - d88
+BUG - txt, d88
+card - jpg, txt
+secret color code card - jpg
+color card - jpg
+reference card - .txt
+Card - d88
+cards - png
+CAS - d88
+V1 mode, MON R Ctrl-B LOAD CAS
+V1 mode, LOAD CAS, F5 to start
+V1 mode, LOAD CAS MON R Ctrl-B RUN
+V1 mode, MON RDATA Ctrl-B LOAD CAS RUN
+CG Loader - ???
+CG Loader readme
+Expand CG Disk
+character list - pdf
+Character disk - d88
+character info - txt
+character design sketches - pdf
+Disk 16 - MSX CHP
+Disk 19 - SEGA CHP
+color
+secret color code card - jpg
+color card - jpg
+color weak points - gif
+secret color code card - jpg
+Common
+Common disk - d88
+
+
