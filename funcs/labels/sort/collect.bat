@@ -56,7 +56,7 @@ goto :eof
     )
     
     set "d_slash="
-    set "slsh_path=funcs_match_chars.bat"
+    set "slsh_path=.\funcs\utils.bat"
     call "!slsh_path!" :slash_qty "1" "!dir!"
     for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
         set "d_slash=%%i"

@@ -266,7 +266,7 @@ exit /b
 :prep_loop
     setlocal
     set "src=ARCHV_RECON"
-    set "sl_path=.\funcs_match_chars.bat"
+    set "sl_path=.\funcs\utils.bat"
     call "!sl_path!" :slash_qty "1" "!src!"
     for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
         rem echo SLASH "%%i"

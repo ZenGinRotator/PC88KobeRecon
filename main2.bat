@@ -20,7 +20,7 @@ rem     to account for file names containing "... Vol. ..." within the file name
     set "src=LABELS - Copy\BRIDGES\.7z"
     for %%i in ("!src!\*") do (
         set "path=%%i"
-        call ".\funcs_match_chars.bat" :slash_qty "1" "!path!"
+        call ".\funcs\utils.bat" :slash_qty "1" "!path!"
         for /f "tokens=1 delims=|" %%j in (slash_qty.txt) do (
             set /a wrd_tokn=%%j-1
         )
@@ -80,7 +80,7 @@ exit /b
 
     rem need last token, using \, within path
     set "last_token="
-    call ".\funcs_match_chars.bat" :slash_qty "1" "!path!"
+    call ".\funcs\utils.bat" :slash_qty "1" "!path!"
     for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
         set /a last_token=%%i-1
     )

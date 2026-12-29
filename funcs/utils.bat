@@ -44,6 +44,31 @@ goto :eof
 exit /b
 
 
+:slash_qty
+    setlocal
+    set "token=%~1"
+    set "path=%~2"
+
+    set item=
+    call ".\funcs\utils.bat" :delim_with_char "!token!" "\" "!path!"
+    for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
+        set "item=%%i"
+    )
+
+
+    if "!item!" equ " " (
+        set "token=!token!|"
+        echo !token! > slash_qty.txt
+        exit /b
+    )
+
+    set /a token=!token!+1
+
+    call :slash_qty "!token!" "!path!"
+    endlocal
+exit /b
+
+
 
 :last_token
     setlocal
