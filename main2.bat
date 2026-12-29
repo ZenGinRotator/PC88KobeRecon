@@ -89,11 +89,11 @@ exit /b
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "last=%%i"
     )
-    rem echo PATH to copy "!path!"
-    rem echo LAST "!last!"
+  
+  
     set "root=!root!\ALL"
     ECHO ---
-    echo MAKE ROOT "!root!"
+  
     call :rec2 "1" " " "!last!" "!root!" "!path!"
     endlocal
 exit /b
@@ -127,7 +127,7 @@ exit /b
 
     rem echo no comma "!item!"
     if "!item!" neq " " (
-        call :copy_2 "!path!" "!root!" "!item!"
+        call :copy_2 "!path!" "!root!\!item!"
     )
     set /a token=!token!+1
     call :rec2 "!token!" "!char!" "!phrase!" "!root!" "!path!"
@@ -173,12 +173,17 @@ exit /b
 :copy_2
     setlocal
     set "path=%~1"
-    set "root=%~2"
-    set "labels=%~3"
-
-    rem echo COPY CONTENTS OF  "!path!" into "!root!\ALL\!labels!"
+    set "dest=%~2"
+   
+    
+    if not exist "!dest!" (
+        echo MAKE ROOT "!dest!"
+        md "!dest!"
+    )
     for %%i in ("!path!\*") do (
-        echo copy "%%i" into "!root!\!labels!"
+        rem echo copy "%%i" into "!root!\!labels!"
+        echo copy "%%i" into "!dest!"
+        copy "%%i" "!dest!"
     )
     endlocal
 exit /b
@@ -189,7 +194,9 @@ exit /b
     set "path=%~1"
     for %%i in ("!path!\*") do (
         echo DELETE FILE "%%i"
+        del "%%i"
     )
     ECHO DELETE PATH "!path!"
+    rd "!path!"
     endlocal
 exit /b
