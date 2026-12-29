@@ -1,6 +1,8 @@
 -- file formats -
 
 -- need to decompress manually/automatically
+-- these were not unzipped because our old algorith does not account for 
+    .7z files within an uncompressed .7z directory
 .7z
 
 -- file formats -need to add to config file within Project Eris
