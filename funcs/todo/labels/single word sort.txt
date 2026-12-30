@@ -84,4 +84,8 @@ secret color code card - jpg
 Common
 Common disk - d88
 
+for each single-word label, collect its
+derivative (set of labels that contain that single-word label)
+the extension of the file that contains that single-word label
+
 

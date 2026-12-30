@@ -15,34 +15,58 @@ pause
 rem This algorith needs to be added to unzip algorithm
 rem This algorithm needs a recursvie function with setting "." as delimiting character
 rem     to account for file names containing "... Vol. ..." within the file name
-:find7z
+
+
+
+rem this function call is incorrect
+:prep_files
     setlocal
-    set "src=LABELS - Copy\BRIDGES\.7z"
-    for %%i in ("!src!\*") do (
-        set "path=%%i"
-        call ".\funcs\utils.bat" :slash_qty "1" "!path!"
+    set "dpath=%~1"
+    set "dest=%~2"
+    set "labels=%~3"
+    rem set "src=!path!"
+    for %%i in ("!path!\*") do (
+        set "fpath=%%i"
+        echo FPATH "!fpath!"
+        call ".\funcs\utils.bat" :slash_qty "1" "!fpath!"
         for /f "tokens=1 delims=|" %%j in (slash_qty.txt) do (
             set /a wrd_tokn=%%j-1
         )
 
-        set "wrd="
-        call ".\funcs\utils.bat" :delim_with_char "!wrd_tokn!" "\" "!path!"
+        set "file="
+        call ".\funcs\utils.bat" :delim_with_char "!wrd_tokn!" "\" "!fpath!"
         for /f "tokens=1 delims=|" %%j in (%delimtxt%) do (
-            rem ECHO word "%%j"
-            set "wrd=%%j"
+            set "file=%%j"
         )
-        call ".\funcs\encaps\last.bat" :recurse_to_end "1" "." "!wrd!"
+       
+        if not exist "!dest!\!labels!" (
+            echo 2. copy Labels "!labels!" into "!dest!"
+            echo "" > "!dest!\!labels!"
+        )
+
+        call ".\funcs\encaps\last.bat" :recurse_to_end "1" "." "!file!"
+
+        if not exist "!dest!\FILES\!file!" (
+            echo 3. copy FILE "!file!" into "!dest!\FILES"
+            copy "!fpath!" "!dest!\FILES"
+        )
+
+
         for /f "tokens=1 delims=|" %%i in (old_item.txt) do (
-            rem echo LAST "%%i"
-            set "last=%%i"
+            set "extn=%%i"
         )
-        if "!last!" equ "7z" (
-            echo "!wrd!" "!last!"
+     
+        if not exist "!dest!\!extn!" (
+            echo 4. extension "!extn!" in "!dest!"
+            echo "" > "!dest!\!extn!"
         )
+       
     )
     
     endlocal
 exit /b
+
+
 
 :all
     setlocal
@@ -59,6 +83,7 @@ exit /b
 
     set "dir=%~1"
     for /d %%i in ("!dir!\*") do (
+        rem call :extension "%%i"
         call :delim_path "!dir!" "%%i"
     )
 
@@ -79,22 +104,27 @@ exit /b
 
 
     rem need last token, using \, within path
-    set "last_token="
+    set "labels_token="
     call ".\funcs\utils.bat" :slash_qty "1" "!path!"
     for /f "tokens=1 delims=|" %%i in (slash_qty.txt) do (
-        set /a last_token=%%i-1
+        set /a labels_token=%%i-1
     )
-    set "last="
-    call ".\funcs\utils.bat" :delim_with_char "!last_token!" "\" "!path!"
+    set "labels="
+    call ".\funcs\utils.bat" :delim_with_char "!labels_token!" "\" "!path!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
-        set "last=%%i"
+        set "labels=%%i"
     )
   
   
+    rem call :extension "!path!"
+
     set "root=!root!\ALL"
-    ECHO ---
+
+    rem echo EXTENSION "!extension! INTO 
+    ECHO =======================================================
   
-    call :rec2 "1" " " "!last!" "!root!" "!path!"
+    call :rec2 "1" " " "!labels!" "!root!" "!path!"
+    call :del "!path!"
     endlocal
 exit /b
 
@@ -103,19 +133,19 @@ exit /b
     rem echo REC
     set "token=%~1"
     set "char=%~2"
-    set "phrase=%~3"
+    set "labels=%~3"
     set "root=%~4"
     set "path=%~5"
 
     set "item="
-    call ".\funcs\utils.bat" :delim_with_char "!token!" "!char!" "!phrase!"
+    call ".\funcs\utils.bat" :delim_with_char "!token!" "!char!" "!labels!"
     for /f "tokens=1 delims=|" %%i in (%delimtxt%) do (
         set "item=%%i"
     )
 
     if "!item!" equ " " (
         rem echo **EMPTY CONTENTS OF DIR PATH 
-        call :del "!path!"
+        rem call :del "!path!"
         rem echo **DELETE DIR PATH "!path!"
         exit /b
     )
@@ -127,10 +157,10 @@ exit /b
 
     rem echo no comma "!item!"
     if "!item!" neq " " (
-        call :copy_2 "!path!" "!root!\!item!"
+        call :copy_2 "!path!" "!root!\!item!" "!labels!"
     )
     set /a token=!token!+1
-    call :rec2 "!token!" "!char!" "!phrase!" "!root!" "!path!"
+    call :rec2 "!token!" "!char!" "!labels!" "!root!" "!path!"
     endlocal
 exit /b
 
@@ -148,6 +178,14 @@ exit /b
     )
 
     if "!labels!" equ "to" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "de" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "na" (
         set /a stop+=1
     )
 
@@ -174,17 +212,32 @@ exit /b
     setlocal
     set "path=%~1"
     set "dest=%~2"
+    set "labels=%~3"
    
     
-    if not exist "!dest!" (
-        echo MAKE ROOT "!dest!"
-        md "!dest!"
+    if not exist "!dest!\FILES" (
+        echo 1. MAKE ROOT "!dest!\FILES"
+        md "!dest!\FILES"
     )
-    for %%i in ("!path!\*") do (
-        rem echo copy "%%i" into "!root!\!labels!"
-        echo copy "%%i" into "!dest!"
-        copy "%%i" "!dest!"
-    )
+
+rem     for %%i in ("!path!\*") do (
+rem         if not exist "!dest!\FILES\%%i" (
+rem         echo 2. copy FILE "%%i" into "!dest!\FILES"
+rem         rem copy "%%i" "!dest!\FILES"
+rem         )
+rem     )
+
+    rem if not exist "!dest!\!labels!" (
+    rem echo 3. copy LABELS "!labels!" into "!dest!"
+    rem echo "" > "!dest!\!labels!"
+    rem )
+    rem need to save file describing file extension, list as text file
+    rem example given .7z file -> convert to -> 7z.txt
+    call :prep_files "!path!" "!dest!" "!labels!"
+   
+    ECHO -------
+
+
     endlocal
 exit /b
 
@@ -197,6 +250,7 @@ exit /b
         del "%%i"
     )
     ECHO DELETE PATH "!path!"
+    rem if "!path!" equ "LABELS - Copy\INDIVS\A Ressha de Ikou" ( pause )
     rd "!path!"
     endlocal
 exit /b
