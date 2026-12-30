@@ -188,6 +188,71 @@ exit /b
     if "!labels!" equ "na" (
         set /a stop+=1
     )
+    if "!labels!" equ "by" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "&" (
+        set /a stop+=1
+    )
+    if "!labels!" equ "del" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "from" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "ga" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "in" (
+        set /a stop+=1
+    )
+    if "!labels!" equ "la" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "las" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "mo" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "My" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "ne" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "ni" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "o" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "of" (
+        set /a stop+=1
+    )
+
+    if "!labels!" equ "On" ()
+    if "!labels!" equ "on" ()
+    if "!labels!" equ "the" ()
+    if "!labels!" equ "Out" ()
+    if "!labels!" equ "the" ()
+    if "!labels!" equ "The" ()
+    if "!labels!" equ "wa" ()
+    if "!labels!" equ "with" ()
+    if "!label!" equ "x" (
+        
+    )
 
     if "!stop!" neq "0" (
         set "empty=|"
