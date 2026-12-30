@@ -103,7 +103,8 @@ for each directory name,
     DERIVS - derivatives
     PERMUTS - permutations
 
-    exclude-only extensions: .gif, .jpg, .png, .tl1, .7z, .cmt, .txt, mp3, .wav, .pdf,
+    exclude-only extensions: 
+        .gif, .jpg, .png, .tl1, .7z, .cmt, .txt, mp3, .wav, .pdf,
 
 1A-2F
 1-disk
