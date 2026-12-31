@@ -3,7 +3,7 @@ setlocal EnableDelayedExpansion
 set delimtxt=delimited.txt
 
 
-set "src=ARCHV_RECON_SAMPLE"
+set "src=ARCHV_RECON_SAMPLE - Copy"
 call :start "!src!"
 
 echo -- END --
@@ -26,7 +26,7 @@ pause
             for /f "tokens=1 delims=|" %%k in (old_item.txt) do (
                 set "file=%%k"
             )
-            echo FILE "!file!"
+            
 
 
 
@@ -39,14 +39,15 @@ pause
 
             rem need to address 7z within unzipped directory
             rem file might have more than one "." character
-            call :name_only "1" "." "!file!" ""
+            call :name_n_extn "1" "." "!file!" ""
             for /f "tokens=1 delims=|" %%i in (return.txt) do (
-                echo NAME ONLY "%%i"
                 set "name=%%i"
             )
             for /f "tokens=2 delims=|" %%i in (return.txt) do (
-                echo EXTN "%%i"
                 set "extn=%%i"
+            )
+            for /f "tokens=3 delims=|" %%i in (return.txt) do (
+                set "stop=%%i"
             )
 
             if "!name!.!extn!" neq "!file!" (
@@ -54,17 +55,20 @@ pause
                 pause
             )
 
+            rem non-game-disk filter
+            call ".\funcs\utils.bat" :file_to "!stop!"
+
+
+
 
 
         )
-
-
     )
 
     endlocal
 exit /b
 
-:name_only
+:name_n_extn
     setlocal
     set "token=%~1"
     set "char=%~2"
@@ -80,9 +84,12 @@ exit /b
     for /f "tokens=1 delims=|" %%i in (return.txt) do (
         set "extn=%%i"
     )
+    for /f "tokens=2 delims=|" %%i in (return.txt) do (
+        set "stop=%%i"
+    )
 
     if "!extn!" neq " " (
-        set "out=!part!|!extn!|"
+        set "out=!part!|!extn!|!stop!|"
         echo !out! > return.txt
         exit /b
     )
@@ -96,7 +103,7 @@ exit /b
     )
 
     set /a token=!token!+1
-    call :name_only "!token!" "!char!" "!name!" "!part!"
+    call :name_n_extn "!token!" "!char!" "!name!" "!part!"
 
     endlocal
 exit /b
@@ -113,7 +120,7 @@ exit /b
     set "extn=|"
 
     if "!stop!" neq "0" (
-        set "extn=!part!|"
+        set "extn=!part!|!stop!|"
     )
 
     echo !extn! > return.txt

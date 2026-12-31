@@ -51,22 +51,47 @@ rem function to find extensions
     set /a stop=0
     if "!extn!" equ "7z" ( set /a stop+=1 )
 
+    rem 2: images pdf, png, gif, pdf (could be text)
+    rem 3: txt
+    rem 4: wav, mp3
     if "!extn!" equ "cmt" ( set /a stop+=1 )
     if "!extn!" equ "d88" ( set /a stop+=1 )
-    if "!extn!" equ "gif" ( set /a stop+=1 )
-    if "!extn!" equ "jpg" ( set /a stop+=1 )
-    if "!extn!" equ "mp3" ( set /a stop+=1 )
-    if "!extn!" equ "pdf" ( set /a stop+=1 )
-    if "!extn!" equ "png" ( set /a stop+=1 )
+    if "!extn!" equ "gif" ( set /a stop+=2 )
+    if "!extn!" equ "jpg" ( set /a stop+=2 )
+    if "!extn!" equ "mp3" ( set /a stop+=4 )
+    if "!extn!" equ "pdf" ( set /a stop+=2 )
+    if "!extn!" equ "png" ( set /a stop+=2 )
 
     if "!extn!" equ "t88" ( set /a stop+=1 )
     if "!extn!" equ "tl1" ( set /a stop+=1 )
-    if "!extn!" equ "txt" ( set /a stop+=1 )
+    if "!extn!" equ "txt" ( set /a stop+=3 )
     
-    if "!extn!" equ "wav" ( set /a stop+=1 )
+    if "!extn!" equ "wav" ( set /a stop+=4 )
     
     set "stop=!stop!|"
     echo !stop! > return.txt
+    endlocal
+exit /b
+
+:file_to
+    setlocal
+    set "stop=%~1"
+    set "obj=DISK"
+            if "!stop!" equ "2" (
+                set "obj=IMAGE"
+                exit /b
+            )
+            if "!stop!" equ "3" (
+                set "obj=TXT"
+                exit /b
+            )
+            if "!stop!" equ "4" (
+                set "obj=AUDIO"
+                exit /b
+            )
+
+            rem still need to filter out disk files that are audio
+            echo DISK "!file!"
     endlocal
 exit /b
 
