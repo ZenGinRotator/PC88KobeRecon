@@ -1,0 +1,28 @@
+answers
+areas
+b
+BGM
+book
+BUG
+card
+character
+charm
+cheat
+manual
+readme
+cheats
+compilation
+
+control
+
+controls
+
+
+...Common .....
+answers - ex: quiz answers
+areas - access to secret areas readme
+BGM - BGM Collection (readme)
+character info
+cheat
+cheat disk readme
+controls and cheats

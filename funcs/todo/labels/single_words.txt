@@ -263,6 +263,9 @@ Point
 points
 ports
 Power
+
+need to run main3 with Powerup/powerup
+
 press
 profile
 Program
