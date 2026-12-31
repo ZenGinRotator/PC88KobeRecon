@@ -24,9 +24,9 @@ design
 
 diary
 
-
-
-
+envelope
+failure
+finger
 
 
 
@@ -39,6 +39,9 @@ character list
 secret color code card
 color: color weak points, secret colo code card, color card)
 data list
+copy protection failure image
+finger - finger technique
+
 
 
 

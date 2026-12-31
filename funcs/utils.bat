@@ -44,6 +44,37 @@ goto :eof
 exit /b
 
 
+rem function to find extensions
+:is_extn
+    setlocal
+    set "extn=%~1"
+    set /a stop=0
+    if "!extn!" equ "7z" ( set /a stop+=1 )
+
+    if "!extn!" equ "cmt" ( set /a stop+=1 )
+    if "!extn!" equ "d88" ( set /a stop+=1 )
+    if "!extn!" equ "gif" ( set /a stop+=1 )
+    if "!extn!" equ "jpg" ( set /a stop+=1 )
+    if "!extn!" equ "mp3" ( set /a stop+=1 )
+    if "!extn!" equ "pdf" ( set /a stop+=1 )
+    if "!extn!" equ "png" ( set /a stop+=1 )
+
+    if "!extn!" equ "t88" ( set /a stop+=1 )
+    if "!extn!" equ "tl1" ( set /a stop+=1 )
+    if "!extn!" equ "txt" ( set /a stop+=1 )
+    
+    if "!extn!" equ "wav" ( set /a stop+=1 )
+    
+    set "stop=!stop!|"
+    echo !stop! > return.txt
+    endlocal
+exit /b
+
+
+
+
+
+rem MIGHT NOT NEED THIS FUNCTION ANYMORE IF REPLACING IT WITH RECURSE_TO_END
 :slash_qty
     setlocal
     set "token=%~1"

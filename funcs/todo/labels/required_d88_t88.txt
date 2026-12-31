@@ -39,16 +39,15 @@ need to run main3 with powerup/Powerup in single_words.txt
 ***
 English
 
-envelope
-Esc
-Extra
-extras
-F2
-F5
-failure
-FC
-FC-Software
-finger
+
+Esc (might use "hold" instead)
+extras - only found in uncompressed 7z files (need to revaluate dir contents after uncompression)
+
+F5 (might use "mode" instead)
+
+
+
+
 Floppy
 flyer
 Formation
@@ -352,4 +351,13 @@ Yuugai Comics Mondai Pasoket Demonstration
 Collection (BGM Collection, Firecracker Music Collection, SSC1 - Sorcerian Sound Collection Vol.1)
 
 Construction: RPG Construction, Pinball Construction, Carigraph Construction
-English: New Horizon 1 - My English Lesson {V1 mode}, Zork I-III (English CP-M version)
+English: (special case) New Horizon 1 - My English Lesson {V1 mode}, Zork I-III (English CP-M version)
+        identify keyword as encapsulated vs non-encapsulated)
+
+Esc - hold Esc (might use "hold" instead)
+F5 - V1 mode, LOAD CAS, F5 to start
+FC-Software Music Disk (Music is non-encapsulated, how to rectify this with "English" situation above)
+    File Name with Music (encaspulated music).d88
+    File name with Music (encapsulated music).txt/pdf/.../png/
+
+    Solutio: filter out non-d88 files first
