@@ -106,7 +106,6 @@ exit /b
         echo MOVE NAME to a "done" folder
         set "old="
         for /f "tokens=*" %%i in (dest_dir.txt) do (
-            rem set "old=!old!%%i!brk!"
             echo "" > "%%i"
         )
         rem echo ---- OLD ----

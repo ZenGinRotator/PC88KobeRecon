@@ -28,9 +28,6 @@ pause
             )
             
 
-
-
-            
             rem no extension:
             rem d88, t88, tl1,
             rem gif, png, pdf
@@ -58,10 +55,8 @@ pause
             rem non-game-disk filter
             call ".\funcs\utils.bat" :file_to "!stop!"
 
-
-
-
-
+            rem need to delete the file after processing it
+            rem delete the file here
         )
     )
 

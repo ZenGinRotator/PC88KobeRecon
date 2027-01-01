@@ -83,17 +83,6 @@ goto :eof
     )
 
     
-
-    rem echo - "!dir!\!name!"
-    rem echo - src "!src!"
-    rem this is a destination dir with the accompanying file name
-    rem Here we are creating an empty file with the same file name
-
-    rem echo "" > "!dir!\!name!"
-
-    rem set "dir=!dir!|"
-    rem echo !dir! > dest_dir.txt
-    rem set "old=!dir!"
     set "old="
     if exist dest_dir.txt (
         for /f "tokens=*" %%i in (dest_dir.txt) do (
@@ -110,18 +99,6 @@ goto :eof
     echo !old! > dest_dir.txt
 
 
-    rem echo ---
-    rem echo "!o_slash!"
-    rem echo send "!src!\!name!" 
-    rem echo "!d_slash!"
-    rem echo to "!dir!\!name!"
-
-    
-
-    rem Need to copy the file from its origin directory to destination directory
-    
-    rem Syntax for copy command
-    rem copy src_dir\file destination_dir\file
     endlocal
 exit /b
 
